@@ -1,0 +1,9 @@
+[[redirects]]
+  from = "/refer/*"
+  to = "/refer-landing.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

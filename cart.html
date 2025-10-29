@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - MegaMallify</title>
+    <meta name="description" content="Review and manage your shopping cart on MegaMallify">
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-right: 20px;
+        }
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .quantity-input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+        .cart-summary {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            position: sticky;
+            top: 100px;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .empty-cart-icon {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .mobile-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        .mobile-nav-item.active {
+            color: var(--primary-color);
+        }
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            display: block;
+            margin: 0 auto 5px;
+        }
+        .mobile-view-fix {
+            padding-bottom: 70px;
+        }
+        @media (max-width: 768px) {
+            .mobile-bottom-nav {
+                display: flex;
+            }
+            .desktop-nav {
+                display: none !important;
+            }
+            .mobile-view-fix {
+                padding-bottom: 70px;
+            }
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cart-item-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom desktop-nav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="me-3 theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+                    <div class="me-3" id="authBtnContainer">
+                        <a href="auth.html" class="btn btn-outline-primary"><i class="fas fa-user"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="cart.html" class="mobile-nav-item active">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </a>
+        <a href="search.html" class="mobile-nav-item">
+            <i class="fas fa-search"></i>
+            <span>Search</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4 mobile-view-fix">
+        <h2 class="mb-4">Shopping Cart</h2>
+        
+        <div class="row">
+            <div class="col-lg-8">
+                <div id="cartItemsContainer">
+                    <!-- Cart items will be populated here -->
+                    <div class="empty-cart d-none" id="emptyCart">
+                        <div class="empty-cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h4>Your cart is empty</h4>
+                        <p class="text-muted mb-4">Browse our products and add items to your cart</p>
+                        <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h5 class="mb-3">Order Summary</h5>
+                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal:</span>
+                        <span id="cartSubtotal">৳0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping:</span>
+                        <span id="cartShipping">৳60.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax:</span>
+                        <span id="cartTax">৳0.00</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold mb-3">
+                        <span>Total:</span>
+                        <span id="cartTotal">৳0.00</span>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100 py-2 mb-2" id="checkoutBtn">
+                        <i class="fas fa-lock me-2"></i> Proceed to Checkout
+                    </button>
+                    
+                    <a href="index.html" class="btn btn-outline-secondary w-100 py-2">
+                        <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                    </a>
+                    
+                    <div class="mt-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="giftWrap">
+                            <label class="form-check-label" for="giftWrap">
+                                Add gift wrap - ৳20
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Badges -->
+                <div class="mt-4 text-center">
+                    <div class="d-flex justify-content-center mb-3">
+                        <i class="fas fa-shield-alt text-success me-2"></i>
+                        <span>Secure Checkout</span>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <i class="fas fa-truck text-primary me-2"></i>
+                        <span>Free Delivery Over ৳500</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recently Viewed Products -->
+        <div class="mt-5" id="recentlyViewedSection">
+            <h4 class="mb-4">Recently Viewed</h4>
+            <div class="row" id="recentlyViewedProducts">
+                <!-- Recently viewed products will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 MegaMallify. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        // Theme Management
+        const initTheme = () => {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.getElementById('themeToggle').innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+        
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            initTheme();
+        });
+        
+        // Load cart items
+        const loadCartItems = () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const emptyCart = document.getElementById('emptyCart');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                emptyCart.classList.remove('d-none');
+                updateCartSummary(0);
+                return;
+            }
+            
+            emptyCart.classList.add('d-none');
+            
+            let cartHTML = '';
+            let subtotal = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image || 'https://via.placeholder.com/100'}" class="cart-item-img" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <h5>${item.name}</h5>
+                            <div class="cart-item-price">৳${item.price}</div>
+                            
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="updateQuantityInput(${index}, this.value)">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="text-muted">Item Total: ৳${itemTotal.toFixed(2)}</span>
+                                <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${index})">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            
+            cartItemsContainer.innerHTML = cartHTML;
+            updateCartSummary(subtotal);
+        };
+        
+        // Update cart summary
+        const updateCartSummary = (subtotal) => {
+            const shipping = 60;
+            const tax = subtotal * 0.05;
+            const total = subtotal + shipping + tax;
+            
+            document.getElementById('cartSubtotal').textContent = `৳${subtotal.toFixed(2)}`;
+            document.getElementById('cartTax').textContent = `৳${tax.toFixed(2)}`;
+            document.getElementById('cartTotal').textContent = `৳${total.toFixed(2)}`;
+        };
+        
+        // Update quantity with buttons
+        const updateQuantity = (index, change) => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart[index].quantity += change;
+            
+            if (cart[index].quantity < 1) {
+                cart[index].quantity = 1;
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems();
+        };
+        
+        // Update quantity with input
+        const updateQuantityInput = (index, value) => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const quantity = parseInt(value);
+            
+            if (quantity < 1) {
+                cart[index].quantity = 1;
+            } else {
+                cart[index].quantity = quantity;
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems();
+        };
+        
+        // Remove item from cart
+        const removeFromCart = (index) => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems();
+        };
+        
+        // Proceed to checkout
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            
+            window.location.href = 'checkout.html';
+        });
+        
+        // Load recently viewed products
+        const loadRecentlyViewed = () => {
+            const recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+            const recentlyViewedContainer = document.getElementById('recentlyViewedProducts');
+            
+            if (recentlyViewed.length === 0) {
+                document.getElementById('recentlyViewedSection').classList.add('d-none');
+                return;
+            }
+            
+            let productsHTML = '';
+            
+            // Show only the last 4 recently viewed products
+            recentlyViewed.slice(-4).forEach(product => {
+                productsHTML += `
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="card h-100">
+                            <img src="${product.image || 'https://via.placeholder.com/200'}" class="card-img-top" alt="${product.name}" style="height: 150px; object-fit: contain;">
+                            <div class="card-body">
+                                <h6 class="card-title">${product.name}</h6>
+                                <p class="card-text text-primary">৳${product.price}</p>
+                                <button class="btn btn-sm btn-outline-primary w-100" onclick="addToCart('${product.id}', '${product.name}', ${product.price}, '${product.image}')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            
+            recentlyViewedContainer.innerHTML = productsHTML;
+        };
+        
+        // Add to cart function for recently viewed products
+        const addToCart = (id, name, price, image) => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    image: image
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems();
+            alert(`${name} added to cart!`);
+        };
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            loadCartItems();
+            loadRecentlyViewed();
+        });
+    </script>
+</body>
+</html>

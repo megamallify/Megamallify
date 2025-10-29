@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refer & Earn - MegaMallify</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Refer your friends to MegaMallify and earn amazing rewards! Both you and your friends get special benefits when they sign up using your referral link.">
+    <meta name="keywords" content="refer and earn, referral program, invite friends, get rewards, megamallify referral">
+    <meta name="author" content="MegaMallify">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Refer & Earn - MegaMallify">
+    <meta property="og:description" content="Refer friends and earn rewards with MegaMallify's referral program">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://megamallify.netlify.app/refer.html">
+    <meta property="og:image" content="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        
+        .referral-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 0;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .reward-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .reward-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .referral-stats {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .referral-link-box {
+            background: white;
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .share-btn {
+            flex: 1;
+            min-width: 120px;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn-facebook { background: #3b5998; }
+        .btn-whatsapp { background: #25D366; }
+        .btn-messenger { background: #0084FF; }
+        .btn-twitter { background: #1DA1F2; }
+        .btn-copy { background: var(--primary-color); }
+        
+        .how-it-works-step {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .referral-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Mobile Navigation Styles */
+        .mobile-nav-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+        }
+        
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #6c757d;
+            font-size: 0.7rem;
+            padding: 5px 8px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 80px;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary-color);
+            background: rgba(245, 114, 36, 0.1);
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-nav-container {
+                display: block;
+            }
+            
+            .container.my-4 {
+                margin-bottom: 80px !important;
+            }
+            
+            .referral-hero {
+                padding: 40px 0;
+                margin-top: 20px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+            }
+            
+            .share-btn {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Desktop Navigation -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="refer.html"><i class="fas fa-user-plus"></i> Refer & Earn</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div id="authButtons">
+                        <!-- Auth buttons will be dynamically updated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-container">
+        <div class="mobile-nav">
+            <a href="index.html" class="mobile-nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="refer.html" class="mobile-nav-item active">
+                <i class="fas fa-user-plus"></i>
+                <span>Refer</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="order.html" class="mobile-nav-item">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Orders</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <!-- Referral Hero Section -->
+        <div class="referral-hero text-center">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Refer & Earn Rewards</h1>
+                <p class="lead">Invite your friends to MegaMallify and earn amazing benefits for both of you!</p>
+                <div class="row justify-content-center mt-4">
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="reward-card">
+                                    <div class="card-body text-dark">
+                                        <i class="fas fa-gift fa-3x text-primary mb-3"></i>
+                                        <h5>You Get</h5>
+                                        <h3 class="text-primary">৳100</h3>
+                                        <p>Shopping Credit</p>
+                                        <small class="text-muted">For each successful referral</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="reward-card">
+                                    <div class="card-body text-dark">
+                                        <i class="fas fa-gift fa-3x text-success mb-3"></i>
+                                        <h5>Friend Gets</h5>
+                                        <h3 class="text-success">৳50</h3>
+                                        <p>Welcome Bonus</p>
+                                        <small class="text-muted">On their first purchase</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral Stats -->
+        <div class="referral-stats mb-4">
+            <div class="row text-center">
+                <div class="col-md-4 mb-3">
+                    <h3 id="referralCount">0</h3>
+                    <p class="text-muted">Friends Referred</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h3 id="earnedCredit">৳0</h3>
+                    <p class="text-muted">Credit Earned</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h3 id="pendingCredit">৳0</h3>
+                    <p class="text-muted">Pending Credit</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral Link Section -->
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Your Referral Link</h4>
+                        <p class="text-muted">Share this link with your friends and start earning rewards!</p>
+                        
+                        <div class="referral-link-box">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="referralLink" readonly>
+                                <button class="btn btn-primary" onclick="copyReferralLink()">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="share-buttons">
+                            <button class="share-btn btn-facebook" onclick="shareOnFacebook()">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </button>
+                            <button class="share-btn btn-whatsapp" onclick="shareOnWhatsApp()">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="share-btn btn-messenger" onclick="shareOnMessenger()">
+                                <i class="fab fa-facebook-messenger"></i> Messenger
+                            </button>
+                            <button class="share-btn btn-twitter" onclick="shareOnTwitter()">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </button>
+                        </div>
+
+                        <div class="mt-4">
+                            <h5>Or share via:</h5>
+                            <button class="btn btn-outline-primary me-2" onclick="shareViaEmail()">
+                                <i class="fas fa-envelope"></i> Email
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="shareViaSMS()">
+                                <i class="fas fa-sms"></i> SMS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">How It Works</h3>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="how-it-works-step">
+                            <div class="step-number">1</div>
+                            <h5>Share Your Link</h5>
+                            <p class="text-muted">Copy and share your unique referral link with friends</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="how-it-works-step">
+                            <div class="step-number">2</div>
+                            <h5>Friends Sign Up</h5>
+                            <p class="text-muted">Your friends sign up using your referral link</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="how-it-works-step">
+                            <div class="step-number">3</div>
+                            <h5>Earn Rewards</h5>
+                            <p class="text-muted">Get ৳100 when your friend makes their first purchase</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral History -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Referral History</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table referral-table">
+                                <thead>
+                                    <tr>
+                                        <th>Friend's Name</th>
+                                        <th>Signup Date</th>
+                                        <th>First Purchase</th>
+                                        <th>Status</th>
+                                        <th>Credit Earned</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="referralHistory">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4">
+                                            <div class="spinner-border text-primary"></div>
+                                            <p class="mt-2">Loading referral history...</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Terms & Conditions</h5>
+                        <ul class="text-muted">
+                            <li>Referral credit is valid for 30 days from the date of issuance</li>
+                            <li>Credit can be used on any product except gift cards</li>
+                            <li>Both referrer and referee must have valid accounts</li>
+                            <li>Fraudulent activities will result in termination of the referral program</li>
+                            <li>MegaMallify reserves the right to modify terms at any time</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-light mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 MegaMallify. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // State Management
+        let currentUser = null;
+        let referralCode = null;
+        let referralStats = {
+            totalReferrals: 0,
+            earnedCredit: 0,
+            pendingCredit: 0
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAuthUI();
+            initializeReferralSystem();
+            
+            // Check authentication state
+            auth.onAuthStateChanged((user) => {
+                currentUser = user;
+                updateAuthUI();
+                if (user) {
+                    initializeReferralSystem();
+                }
+            });
+        });
+
+        // Authentication Functions
+        function updateAuthUI() {
+            const authButtons = document.getElementById('authButtons');
+            
+            if (currentUser) {
+                authButtons.innerHTML = `
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-check me-1"></i> ${currentUser.displayName || 'User'}
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="order.html"><i class="fas fa-shopping-bag me-2"></i>Orders</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                authButtons.innerHTML = `
+                    <a href="auth.html" class="btn btn-outline-primary">
+                        <i class="fas fa-user me-1"></i> Login
+                    </a>
+                `;
+                
+                // Show login prompt
+                document.getElementById('referralLink').value = "Please login to get your referral link";
+                document.querySelectorAll('.share-btn').forEach(btn => {
+                    btn.disabled = true;
+                });
+            }
+        }
+
+        function handleLogout() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Referral System Functions
+        function initializeReferralSystem() {
+            if (!currentUser) return;
+
+            // Generate or get referral code
+            generateReferralCode();
+            
+            // Load referral stats
+            loadReferralStats();
+            
+            // Load referral history
+            loadReferralHistory();
+        }
+
+        function generateReferralCode() {
+            if (!currentUser) return;
+
+            const userId = currentUser.uid;
+            
+            // Check if user already has a referral code
+            db.collection('users').doc(userId).get().then(doc => {
+                if (doc.exists && doc.data().referralCode) {
+                    referralCode = doc.data().referralCode;
+                } else {
+                    // Generate new referral code
+                    referralCode = generateUniqueCode();
+                    
+                    // Save to user's profile
+                    db.collection('users').doc(userId).set({
+                        referralCode: referralCode,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                }
+                
+                // Update referral link
+                updateReferralLink();
+            });
+        }
+
+        function generateUniqueCode() {
+            // Generate a unique code like "123xyz"
+            const chars = '0123456789abcdefghijklmnopqrstuvwxyz';
+            let result = '';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function updateReferralLink() {
+            const referralLink = `https://megamallify.netlify.app/refer/${referralCode}`;
+            document.getElementById('referralLink').value = referralLink;
+        }
+
+        function loadReferralStats() {
+            if (!currentUser) return;
+
+            const userId = currentUser.uid;
+            
+            // Get referral statistics
+            db.collection('referrals')
+                .where('referrerId', '==', userId)
+                .get()
+                .then(snapshot => {
+                    referralStats.totalReferrals = snapshot.size;
+                    referralStats.earnedCredit = 0;
+                    referralStats.pendingCredit = 0;
+
+                    snapshot.forEach(doc => {
+                        const referral = doc.data();
+                        if (referral.status === 'completed') {
+                            referralStats.earnedCredit += 100; // ৳100 per successful referral
+                        } else if (referral.status === 'pending') {
+                            referralStats.pendingCredit += 100;
+                        }
+                    });
+
+                    // Update UI
+                    document.getElementById('referralCount').textContent = referralStats.totalReferrals;
+                    document.getElementById('earnedCredit').textContent = `৳${referralStats.earnedCredit}`;
+                    document.getElementById('pendingCredit').textContent = `৳${referralStats.pendingCredit}`;
+                });
+        }
+
+        function loadReferralHistory() {
+            if (!currentUser) return;
+
+            const userId = currentUser.uid;
+            const referralHistory = document.getElementById('referralHistory');
+
+            db.collection('referrals')
+                .where('referrerId', '==', userId)
+                .orderBy('referredAt', 'desc')
+                .get()
+                .then(snapshot => {
+                    if (snapshot.empty) {
+                        referralHistory.innerHTML = `
+                            <tr>
+                                <td colspan="5" class="text-center py-4">
+                                    <i class="fas fa-users fa-2x text-muted mb-3"></i>
+                                    <p>No referrals yet</p>
+                                    <p class="text-muted">Start sharing your referral link to earn rewards!</p>
+                                </td>
+                            </tr>
+                        `;
+                        return;
+                    }
+
+                    referralHistory.innerHTML = '';
+                    snapshot.forEach(doc => {
+                        const referral = doc.data();
+                        const row = createReferralHistoryRow(referral);
+                        referralHistory.innerHTML += row;
+                    });
+                })
+                .catch(error => {
+                    console.error("Error loading referral history:", error);
+                    referralHistory.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-danger">
+                                Error loading referral history
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+
+        function createReferralHistoryRow(referral) {
+            const referredDate = referral.referredAt ? referral.referredAt.toDate().toLocaleDateString() : 'N/A';
+            const firstPurchaseDate = referral.firstPurchaseDate ? referral.firstPurchaseDate.toDate().toLocaleDateString() : 'Not yet';
+            
+            let statusBadge = '';
+            if (referral.status === 'completed') {
+                statusBadge = '<span class="badge bg-success">Completed</span>';
+            } else if (referral.status === 'pending') {
+                statusBadge = '<span class="badge bg-warning">Pending</span>';
+            } else {
+                statusBadge = '<span class="badge bg-secondary">Signed Up</span>';
+            }
+
+            const creditEarned = referral.status === 'completed' ? '৳100' : '৳0';
+
+            return `
+                <tr>
+                    <td>${referral.referredEmail || 'Friend'}</td>
+                    <td>${referredDate}</td>
+                    <td>${firstPurchaseDate}</td>
+                    <td>${statusBadge}</td>
+                    <td>${creditEarned}</td>
+                </tr>
+            `;
+        }
+
+        // Share Functions
+        function copyReferralLink() {
+            if (!currentUser) {
+                showToast("Please login to copy referral link", "warning");
+                return;
+            }
+
+            const referralLink = document.getElementById('referralLink');
+            referralLink.select();
+            referralLink.setSelectionRange(0, 99999);
+            
+            navigator.clipboard.writeText(referralLink.value).then(() => {
+                showToast("Referral link copied to clipboard!", "success");
+            }).catch(err => {
+                // Fallback for older browsers
+                document.execCommand('copy');
+                showToast("Referral link copied to clipboard!", "success");
+            });
+        }
+
+        function shareOnFacebook() {
+            if (!currentUser) {
+                showToast("Please login to share", "warning");
+                return;
+            }
+
+            const text = "Join MegaMallify using my referral link and get ৳50 welcome bonus!";
+            const url = document.getElementById('referralLink').value;
+            const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`;
+            window.open(shareUrl, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnWhatsApp() {
+            if (!currentUser) {
+                showToast("Please login to share", "warning");
+                return;
+            }
+
+            const text = "Join MegaMallify using my referral link and get ৳50 welcome bonus! " + document.getElementById('referralLink').value;
+            const shareUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(shareUrl, '_blank');
+        }
+
+        function shareOnMessenger() {
+            if (!currentUser) {
+                showToast("Please login to share", "warning");
+                return;
+            }
+
+            const url = document.getElementById('referralLink').value;
+            const shareUrl = `fb-messenger://share?link=${encodeURIComponent(url)}`;
+            window.open(shareUrl, '_blank');
+        }
+
+        function shareOnTwitter() {
+            if (!currentUser) {
+                showToast("Please login to share", "warning");
+                return;
+            }
+
+            const text = "Join MegaMallify using my referral link and get ৳50 welcome bonus!";
+            const url = document.getElementById('referralLink').value;
+            const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+            window.open(shareUrl, '_blank', 'width=600,height=400');
+        }
+
+        function shareViaEmail() {
+            if (!currentUser) {
+                showToast("Please login to share", "warning");
+                return;
+            }
+
+            const subject = "Join MegaMallify and get ৳50 welcome bonus!";
+            const body = `Hi there!
+
+I'm using MegaMallify for online shopping and thought you might like it too. Use my referral link to sign up and get ৳50 welcome bonus on your first purchase!
+
+${document.getElementById('referralLink').value}
+
+Happy shopping!`;
+            
+            const mailtoUrl = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        function shareViaSMS() {
+            if (!currentUser) {
+                showToast("Please login to share", "warning");
+                return;
+            }
+
+            const body = "Join MegaMallify using my referral link and get ৳50 welcome bonus! " + document.getElementById('referralLink').value;
+            const smsUrl = `sms:?body=${encodeURIComponent(body)}`;
+            window.location.href = smsUrl;
+        }
+
+        // Utility Functions
+        function showToast(message, type = 'success') {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `position-fixed top-0 start-50 translate-middle-x mt-3 p-3 rounded text-white ${type === 'success' ? 'bg-success' : 'bg-warning'}`;
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} me-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

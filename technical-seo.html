@@ -1,0 +1,76 @@
+<!-- 📁 technical-seo.html -->
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <!-- Core Web Vitals Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://res.cloudinary.com">
+    
+    <!-- Critical CSS Inline -->
+    <style>
+        /* Above-the-fold critical CSS */
+        .critical-content { opacity: 1; }
+    </style>
+    
+    <!-- Lazy load non-critical CSS -->
+    <link rel="preload" href="non-critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="non-critical.css"></noscript>
+</head>
+<body>
+    <!-- Semantic HTML Structure -->
+    <header role="banner">
+        <nav aria-label="Main navigation">
+            <!-- Navigation content -->
+        </nav>
+    </header>
+    
+    <main role="main">
+        <article itemscope itemtype="https://schema.org/Article">
+            <h1 itemprop="headline">Product Title</h1>
+            <div itemprop="description">Product description</div>
+        </article>
+        
+        <!-- FAQ Schema -->
+        <section itemscope itemtype="https://schema.org/FAQPage">
+            <h2>সচরাচর জিজ্ঞাসা</h2>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                <h3 itemprop="name">ডেলিভারি কত দিনে পাব?</h3>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                    <div itemprop="text">৩-৫ কর্মদিবসে ডেলিভারি</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- JSON-LD for Local Business -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "MegaMallify",
+        "description": "বাংলাদেশের সেরা অনলাইন শপিং মার্কেটপ্লেস",
+        "url": "https://megamallify.com",
+        "telephone": "+8801735329300",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "সাউথ সুনামগঞ্জ, শান্তিগঞ্জ",
+            "addressLocality": "সুনামগঞ্জ",
+            "addressRegion": "সিলেট",
+            "postalCode": "3000",
+            "addressCountry": "BD"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "24.8667",
+            "longitude": "91.4167"
+        },
+        "openingHours": "Mo-Su 09:00-23:00",
+        "priceRange": "৳",
+        "currenciesAccepted": "BDT",
+        "paymentAccepted": "Cash, Credit Card, bKash, Nagad",
+        "areaServed": "Bangladesh"
+    }
+    </script>
+</body>
+</html>

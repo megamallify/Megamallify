@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Dynamic Sitemap Generator</title>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDJC3dSy5e99OPA0TQyfPeHBHF6QIyB668",
+      authDomain: "face-tube-5fd7d.firebaseapp.com",
+      projectId: "face-tube-5fd7d",
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function makeSitemap() {
+      const products = await getDocs(collection(db, "products"));
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+
+      xml += `<url><loc>https://megamallify.netlify.app/</loc><priority>1.0</priority></url>\n`;
+
+      products.forEach((doc) => {
+        const id = doc.id;
+        xml += `<url>\n<loc>https://megamallify.netlify.app/product.html?id=${id}</loc>\n<priority>0.8</priority>\n</url>\n`;
+      });
+
+      xml += `</urlset>`;
+      document.body.textContent = xml;
+    }
+    makeSitemap();
+  </script>
+</head>
+<body>
+  Loading sitemap...
+</body>
+</html>

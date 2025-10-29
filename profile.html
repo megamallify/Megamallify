@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - MegaMallify</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .profile-stat {
+            padding: 15px;
+        }
+        
+        .profile-stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .profile-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .settings-item {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            display: block;
+            color: #212529;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .settings-item:hover {
+            background-color: #f8f9fa;
+            text-decoration: none;
+            color: #212529;
+        }
+        
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .back-to-home {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .back-to-home a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .back-to-home a:hover {
+            text-decoration: underline;
+        }
+        
+        .safety-tips {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .safety-tips h6 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .safety-tips ul {
+            margin-bottom: 0;
+        }
+        
+        .safety-tips li {
+            margin-bottom: 8px;
+        }
+        
+        [data-bs-theme="dark"] .bg-light { background-color: #343a40 !important; }
+        [data-bs-theme="dark"] .card { background-color: #212529; }
+        [data-bs-theme="dark"] .settings-item:hover { background-color: #343a40; }
+        [data-bs-theme="dark"] .safety-tips { background-color: #343a40; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <div class="d-flex align-items-center">
+                <div class="me-3 theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+                <button id="logoutBtn" class="btn btn-outline-danger"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <img src="https://via.placeholder.com/150" id="profileImage" class="rounded-circle mb-3" width="120" height="120">
+                </div>
+                <div class="col-md-6">
+                    <h3 id="profileName">Loading...</h3>
+                    <p class="mb-1" id="profileEmail"></p>
+                    <span class="badge bg-info" id="profileRole"></span>
+                </div>
+                <div class="col-md-4">
+                    <div class="profile-stats" id="profileStats">
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm text-light"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="mb-0">Navigation</h6>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="#profile-info" class="list-group-item list-group-item-action active" data-section="profileInfo">
+                            <i class="fas fa-user me-2"></i>Profile Information
+                        </a>
+                        <a href="#orders" class="list-group-item list-group-item-action" data-section="orders">
+                            <i class="fas fa-shopping-bag me-2"></i>My Orders
+                        </a>
+                        <a href="#wishlist" class="list-group-item list-group-item-action" data-section="wishlist">
+                            <i class="fas fa-heart me-2"></i>Wishlist
+                        </a>
+                        <a href="#settings" class="list-group-item list-group-item-action" data-section="settings">
+                            <i class="fas fa-cog me-2"></i>Settings
+                        </a>
+                        <a href="#security" class="list-group-item list-group-item-action" data-section="security">
+                            <i class="fas fa-shield-alt me-2"></i>Security
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="back-to-home">
+                    <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-9">
+                <!-- Profile Information Section -->
+                <div class="card mb-4 section-content" id="profileInfoSection">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Profile Information</h5>
+                        <button class="btn btn-sm btn-light" id="editProfileBtn">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="profileNameInput" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="profileEmailInput" disabled>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="profilePhone" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="profileUsername" readonly>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control" id="profileAddress" rows="3" readonly></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">City</label>
+                                    <input type="text" class="form-control" id="profileCity" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">ZIP Code</label>
+                                    <input type="text" class="form-control" id="profileZip" readonly>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="profileDob" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">User Type</label>
+                                    <input type="text" class="form-control" id="profileType" disabled>
+                                </div>
+                            </div>
+                            <div class="d-none" id="profileFormActions">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                            </div>
+                        </form>
+                        
+                        <!-- Profile Image Upload -->
+                        <div class="mt-4">
+                            <h6>Profile Picture</h6>
+                            <div class="d-flex align-items-center">
+                                <img src="https://via.placeholder.com/150" id="profileImagePreview" class="rounded-circle me-3" width="80" height="80">
+                                <div>
+                                    <input type="file" id="profileImageUpload" class="d-none" accept="image/*">
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('profileImageUpload').click()">
+                                        <i class="fas fa-camera"></i> Change Photo
+                                    </button>
+                                    <p class="small text-muted mt-1">Recommended: Square image, 150x150 pixels</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div class="card mb-4 section-content d-none" id="ordersSection">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">My Orders</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs" id="ordersTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="all-orders-tab" data-bs-toggle="tab" data-bs-target="#all-orders" type="button" role="tab">All Orders</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pending-orders-tab" data-bs-toggle="tab" data-bs-target="#pending-orders" type="button" role="tab">Pending</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="completed-orders-tab" data-bs-toggle="tab" data-bs-target="#completed-orders" type="button" role="tab">Completed</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content py-3" id="ordersTabContent">
+                            <div class="tab-pane fade show active" id="all-orders" role="tabpanel">
+                                <div id="allOrdersList">
+                                    <div class="text-center py-5">
+                                        <div class="spinner-border text-primary"></div>
+                                        <p class="mt-3">Loading your orders...</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="pending-orders" role="tabpanel">
+                                <div id="pendingOrdersList"></div>
+                            </div>
+                            <div class="tab-pane fade" id="completed-orders" role="tabpanel">
+                                <div id="completedOrdersList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wishlist Section -->
+                <div class="card mb-4 section-content d-none" id="wishlistSection">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">My Wishlist</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="wishlistItems">
+                            <div class="text-center py-5 col-12">
+                                <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+                                <p>Your wishlist is empty</p>
+                                <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="card mb-4 section-content d-none" id="settingsSection">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Settings</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <a href="#notification-settings" class="settings-item" data-bs-toggle="modal" data-bs-target="#notificationSettingsModal">
+                            <i class="fas fa-bell me-2"></i> Notification Settings
+                        </a>
+                        <a href="#privacy" class="settings-item">
+                            <i class="fas fa-shield-alt me-2"></i> Privacy Settings
+                        </a>
+                        <a href="#language" class="settings-item">
+                            <i class="fas fa-language me-2"></i> Language Preferences
+                        </a>
+                        <a href="#theme" class="settings-item" id="themeSettingsBtn">
+                            <i class="fas fa-palette me-2"></i> Theme Settings
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="card mb-4 section-content d-none" id="securitySection">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Security</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <h6>Change Password</h6>
+                            <form id="changePasswordForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Current Password</label>
+                                    <input type="password" class="form-control" id="currentPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" class="form-control" id="newPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Confirm New Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Change Password</button>
+                            </form>
+                        </div>
+                        
+                        <div class="safety-tips">
+                            <h6>Safety Tips</h6>
+                            <ul class="small">
+                                <li>Never share your password or verification codes with anyone</li>
+                                <li>Use a strong, unique password for your account</li>
+                                <li>Enable two-factor authentication if available</li>
+                                <li>Regularly review your account activity</li>
+                                <li>Log out from shared devices</li>
+                                <li>Report suspicious activity immediately</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Settings Modal -->
+    <div class="modal fade" id="notificationSettingsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Notification Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="notifyMessages" checked>
+                            <label class="form-check-label" for="notifyMessages">New Messages</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="notifyOrders" checked>
+                            <label class="form-check-label" for="notifyOrders">Order Updates</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="notifyPromotions" checked>
+                            <label class="form-check-label" for="notifyPromotions">Promotions & Offers</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="notifyProductUpdates" checked>
+                            <label class="form-check-label" for="notifyProductUpdates">Product Updates</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveNotificationSettings">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        let currentUser = null;
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        // Helper: Toast Notification
+        const showToast = (message, type = 'success') => {
+            const container = document.querySelector('.toast-container');
+            const icon = type === 'success' ? 'check-circle text-success' : 'exclamation-triangle text-danger';
+            const toastHTML = `<div class="toast" role="alert"><div class="toast-header"><strong class="me-auto">MegaMallify</strong><button type="button" class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body d-flex align-items-center"><i class="fas fa-${icon} me-2"></i><span>${message}</span></div></div>`;
+            container.insertAdjacentHTML('beforeend', toastHTML);
+            const toast = new bootstrap.Toast(container.lastElementChild, { delay: 3000 });
+            toast.show();
+            toast._element.addEventListener('hidden.bs.toast', () => toast._element.remove());
+        };
+
+        // Theme Management
+        const initTheme = () => {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.getElementById('themeToggle').innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            initTheme();
+        });
+
+        // Navigation
+        const setupNavigation = () => {
+            const navItems = document.querySelectorAll('.list-group-item[data-section]');
+            const sections = document.querySelectorAll('.section-content');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Remove active class from all items
+                    navItems.forEach(navItem => navItem.classList.remove('active'));
+                    // Add active class to clicked item
+                    item.classList.add('active');
+                    
+                    // Hide all sections
+                    sections.forEach(section => section.classList.add('d-none'));
+                    
+                    // Show target section
+                    const targetSection = item.getAttribute('data-section');
+                    document.getElementById(`${targetSection}Section`).classList.remove('d-none');
+                    
+                    // Load section data if needed
+                    if (targetSection === 'orders') {
+                        loadUserOrders();
+                    } else if (targetSection === 'wishlist') {
+                        loadWishlist();
+                    }
+                });
+            });
+        };
+
+        // Auth State Management
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                loadProfile();
+            } else {
+                // Redirect to login if not authenticated
+                window.location.href = 'auth.html';
+            }
+        });
+
+        // Load Profile Data
+        const loadProfile = () => {
+            if (!currentUser) return;
+            
+            db.collection('users').doc(currentUser.uid).get().then(doc => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    
+                    // Update profile header
+                    document.getElementById('profileName').textContent = data.name || 'User';
+                    document.getElementById('profileEmail').textContent = data.email;
+                    document.getElementById('profileRole').textContent = data.role ? data.role.charAt(0).toUpperCase() + data.role.slice(1) : 'User';
+                    
+                    // Update profile image if exists
+                    if (data.profileImage) {
+                        document.getElementById('profileImage').src = data.profileImage;
+                        document.getElementById('profileImagePreview').src = data.profileImage;
+                    }
+                    
+                    // Update form fields
+                    document.getElementById('profileNameInput').value = data.name || '';
+                    document.getElementById('profileEmailInput').value = data.email || '';
+                    document.getElementById('profilePhone').value = data.phone || '';
+                    document.getElementById('profileUsername').value = data.username || '';
+                    document.getElementById('profileAddress').value = data.address || '';
+                    document.getElementById('profileCity').value = data.city || '';
+                    document.getElementById('profileZip').value = data.zip || '';
+                    document.getElementById('profileDob').value = data.dob || '';
+                    document.getElementById('profileType').value = data.role ? data.role.charAt(0).toUpperCase() + data.role.slice(1) : 'User';
+                    
+                    // Load profile stats
+                    loadProfileStats();
+                }
+            }).catch(error => {
+                showToast('Error loading profile: ' + error.message, 'danger');
+            });
+        };
+
+        // Load Profile Stats
+        const loadProfileStats = () => {
+            if (!currentUser) return;
+            
+            const statsContainer = document.getElementById('profileStats');
+            statsContainer.innerHTML = '<div class="text-center"><div class="spinner-border spinner-border-sm text-light"></div></div>';
+            
+            db.collection('users').doc(currentUser.uid).get().then(userDoc => {
+                const userData = userDoc.data();
+                
+                if (userData.role === 'buyer') {
+                    // Get orders count
+                    db.collection('orders')
+                        .where('userId', '==', currentUser.uid)
+                        .get()
+                        .then(ordersSnapshot => {
+                            const ordersCount = ordersSnapshot.size;
+                            
+                            // Get reviews count
+                            db.collection('reviews')
+                                .where('userId', '==', currentUser.uid)
+                                .get()
+                                .then(reviewsSnapshot => {
+                                    const reviewsCount = reviewsSnapshot.size;
+                                    
+                                    statsContainer.innerHTML = `
+                                        <div class="profile-stat">
+                                            <div class="profile-stat-value">${ordersCount}</div>
+                                            <div class="profile-stat-label">Orders</div>
+                                        </div>
+                                        <div class="profile-stat">
+                                            <div class="profile-stat-value">${wishlist.length}</div>
+                                            <div class="profile-stat-label">Wishlist</div>
+                                        </div>
+                                        <div class="profile-stat">
+                                            <div class="profile-stat-value">${reviewsCount}</div>
+                                            <div class="profile-stat-label">Reviews</div>
+                                        </div>`;
+                                });
+                        });
+                } else if (userData.role === 'seller') {
+                    // Get products count
+                    db.collection('products')
+                        .where('sellerId', '==', currentUser.uid)
+                        .get()
+                        .then(productsSnapshot => {
+                            const productsCount = productsSnapshot.size;
+                            
+                            // Get total sales
+                            db.collection('orders')
+                                .where('sellerId', '==', currentUser.uid)
+                                .where('status', '==', 'completed')
+                                .get()
+                                .then(ordersSnapshot => {
+                                    let totalSales = 0;
+                                    ordersSnapshot.forEach(doc => {
+                                        totalSales += doc.data().totalAmount;
+                                    });
+                                    
+                                    // Get average rating
+                                    db.collection('reviews')
+                                        .where('sellerId', '==', currentUser.uid)
+                                        .get()
+                                        .then(reviewsSnapshot => {
+                                            let totalRating = 0;
+                                            reviewsSnapshot.forEach(doc => {
+                                                totalRating += doc.data().rating;
+                                            });
+                                            const avgRating = reviewsSnapshot.size > 0 ? (totalRating / reviewsSnapshot.size).toFixed(1) : 'N/A';
+                                            
+                                            statsContainer.innerHTML = `
+                                                <div class="profile-stat">
+                                                    <div class="profile-stat-value">${productsCount}</div>
+                                                    <div class="profile-stat-label">Products</div>
+                                                </div>
+                                                <div class="profile-stat">
+                                                    <div class="profile-stat-value">৳${totalSales.toFixed(2)}</div>
+                                                    <div class="profile-stat-label">Sales</div>
+                                                </div>
+                                                <div class="profile-stat">
+                                                    <div class="profile-stat-value">${avgRating}</div>
+                                                    <div class="profile-stat-label">Rating</div>
+                                                </div>`;
+                                        });
+                                });
+                        });
+                }
+            });
+        };
+
+        // Edit Profile Functionality
+        document.getElementById('editProfileBtn').addEventListener('click', () => {
+            const inputs = document.querySelectorAll('#profileForm input:not([disabled]), #profileForm textarea');
+            inputs.forEach(input => input.readOnly = false);
+            document.getElementById('profileFormActions').classList.remove('d-none');
+        });
+
+        document.getElementById('cancelEditBtn').addEventListener('click', () => {
+            const inputs = document.querySelectorAll('#profileForm input:not([disabled]), #profileForm textarea');
+            inputs.forEach(input => input.readOnly = true);
+            document.getElementById('profileFormActions').classList.add('d-none');
+            loadProfile(); // Reload original data
+        });
+
+        // Profile Form Submission
+        document.getElementById('profileForm').addEventListener('submit', (e) => { 
+            e.preventDefault(); 
+            if (!currentUser) return; 
+            
+            const name = document.getElementById('profileNameInput').value; 
+            const phone = document.getElementById('profilePhone').value; 
+            const username = document.getElementById('profileUsername').value;
+            const address = document.getElementById('profileAddress').value;
+            const city = document.getElementById('profileCity').value;
+            const zip = document.getElementById('profileZip').value;
+            const dob = document.getElementById('profileDob').value;
+            
+            db.collection('users').doc(currentUser.uid).update({ 
+                name, 
+                phone, 
+                username,
+                address, 
+                city, 
+                zip,
+                dob
+            })
+            .then(() => { 
+                showToast('Profile updated successfully!'); 
+                // Reset form to read-only
+                const inputs = document.querySelectorAll('#profileForm input:not([disabled]), #profileForm textarea');
+                inputs.forEach(input => input.readOnly = true);
+                document.getElementById('profileFormActions').classList.add('d-none');
+                // Reload profile to show updated data
+                loadProfile();
+            })
+            .catch(err => showToast('Error updating profile: ' + err.message, 'danger')); 
+        });
+
+        // Profile Image Upload
+        document.getElementById('profileImageUpload').addEventListener('change', function(e) {
+            if (!currentUser) return;
+            
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Check file size (max 2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                showToast('Image size should be less than 2MB', 'danger');
+                return;
+            }
+            
+            const cloudName = "drypr8qgc";
+            const uploadPreset = "ml_default";
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', uploadPreset);
+            
+            showToast('Uploading image...', 'info');
+            
+            fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const imageUrl = data.secure_url;
+                
+                // Update user profile with new image
+                return db.collection('users').doc(currentUser.uid).update({
+                    profileImage: imageUrl
+                });
+            })
+            .then(() => {
+                showToast('Profile image updated successfully!');
+                // Update the profile image display
+                document.getElementById('profileImage').src = URL.createObjectURL(file);
+                document.getElementById('profileImagePreview').src = URL.createObjectURL(file);
+            })
+            .catch(error => {
+                showToast('Error uploading image: ' + error.message, 'danger');
+            });
+        });
+
+        // Load User Orders
+        const loadUserOrders = () => {
+            if (!currentUser) return;
+            
+            const allOrdersList = document.getElementById('allOrdersList');
+            const pendingOrdersList = document.getElementById('pendingOrdersList');
+            const completedOrdersList = document.getElementById('completedOrdersList');
+            
+            allOrdersList.innerHTML = pendingOrdersList.innerHTML = completedOrdersList.innerHTML = 
+                '<div class="text-center py-3"><div class="spinner-border spinner-border-sm"></div><p class="mt-2">Loading orders...</p></div>';
+            
+            db.collection('orders')
+                .where('userId', '==', currentUser.uid)
+                .orderBy('orderDate', 'desc')
+                .get()
+                .then(snapshot => {
+                    if (snapshot.empty) {
+                        allOrdersList.innerHTML = pendingOrdersList.innerHTML = completedOrdersList.innerHTML = 
+                            '<div class="text-center py-5"><i class="fas fa-shopping-bag fa-3x text-muted mb-3"></i><p>You have no orders yet</p><a href="index.html" class="btn btn-primary">Start Shopping</a></div>';
+                        return;
+                    }
+                    
+                    allOrdersList.innerHTML = '';
+                    pendingOrdersList.innerHTML = '';
+                    completedOrdersList.innerHTML = '';
+                    
+                    snapshot.forEach(doc => {
+                        const order = { id: doc.id, ...doc.data() };
+                        const orderDate = order.orderDate ? order.orderDate.toDate().toLocaleDateString() : 'N/A';
+                        
+                        const orderHTML = `
+                            <div class="card mb-3">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>Order #${doc.id.substring(0, 8)}</strong>
+                                        <span class="badge ${order.status === 'completed' ? 'bg-success' : 'bg-warning'}">${order.status}</span>
+                                    </div>
+                                    <div>${orderDate}</div>
+                                </div>
+                                <div class="card-body">
+                                    ${order.items.map(item => `
+                                        <div class="d-flex align-items-center mb-2">
+                                            <img src="${item.image || 'https://via.placeholder.com/50'}" class="me-3" width="50" height="50" style="object-fit: contain;">
+                                            <div class="flex-grow-1">
+                                                <div>${item.name}</div>
+                                                <small class="text-muted">৳${item.price} x ${item.quantity}</small>
+                                            </div>
+                                            <div>৳${(item.price * item.quantity).toFixed(2)}</div>
+                                        </div>
+                                    `).join('')}
+                                    <hr>
+                                    <div class="d-flex justify-content-between">
+                                        <strong>Total: </strong>
+                                        <strong>৳${order.totalAmount.toFixed(2)}</strong>
+                                    </div>
+                                    <div class="mt-3">
+                                        <h6>Shipping Address:</h6>
+                                        <p>${order.shippingInfo.name}<br>
+                                        ${order.shippingInfo.address}<br>
+                                        ${order.shippingInfo.city}, ${order.shippingInfo.zip}<br>
+                                        Phone: ${order.shippingInfo.phone}</p>
+                                    </div>
+                                </div>
+                            </div>`;
+                        
+                        allOrdersList.innerHTML += orderHTML;
+                        
+                        if (order.status === 'pending') {
+                            pendingOrdersList.innerHTML += orderHTML;
+                        } else if (order.status === 'completed') {
+                            completedOrdersList.innerHTML += orderHTML;
+                        }
+                    });
+                })
+                .catch(error => {
+                    showToast('Error loading orders: ' + error.message, 'danger');
+                });
+        };
+
+        // Load Wishlist
+        const loadWishlist = () => {
+            const wishlistContainer = document.getElementById('wishlistItems');
+            if (wishlist.length === 0) {
+                wishlistContainer.innerHTML = `
+                    <div class="text-center py-5 col-12">
+                        <i class="fas fa-heart fa-3x text-muted mb-3"></i>
+                        <p>Your wishlist is empty</p>
+                        <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                    </div>`;
+                return;
+            }
+            
+            wishlistContainer.innerHTML = `<div class="col-12 text-center py-3"><div class="spinner-border text-primary"></div></div>`;
+            
+            // Fetch all wishlist products
+            const productPromises = wishlist.map(id => 
+                db.collection('products').doc(id).get().then(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }))
+            );
+            
+            Promise.all(productPromises).then(products => {
+                wishlistContainer.innerHTML = '';
+                products.forEach(product => {
+                    if (product) {
+                        const col = document.createElement('div');
+                        col.className = 'col-md-4 mb-4';
+                        col.innerHTML = `
+                            <div class="card h-100">
+                                <img src="${product.imageUrl || 'https://via.placeholder.com/300'}" class="card-img-top" alt="${product.name}" style="height: 200px; object-fit: contain;">
+                                <div class="card-body">
+                                    <h6 class="card-title">${product.name}</h6>
+                                    <p class="card-text text-primary">৳${product.price}</p>
+                                    <div class="d-flex gap-2">
+                                        <a href="index.html#product=${product.id}" class="btn btn-sm btn-outline-primary flex-fill">View Details</a>
+                                        <button class="btn btn-sm btn-outline-danger remove-wishlist" data-id="${product.id}">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>`;
+                        wishlistContainer.appendChild(col);
+                    }
+                });
+                
+                document.querySelectorAll('.remove-wishlist').forEach(btn => btn.addEventListener('click', (e) => {
+                    const productId = e.target.closest('.remove-wishlist').dataset.id;
+                    toggleWishlist(productId);
+                    loadWishlist(); // Reload wishlist
+                }));
+            });
+        };
+
+        const toggleWishlist = (productId) => {
+            const index = wishlist.indexOf(productId);
+            if (index > -1) {
+                // Remove from wishlist
+                wishlist.splice(index, 1);
+                showToast("Removed from wishlist");
+            } else {
+                // Add to wishlist
+                wishlist.push(productId);
+                showToast("Added to wishlist");
+            }
+            
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            
+            // Save to database if user is logged in
+            if (currentUser) {
+                db.collection('users').doc(currentUser.uid).update({
+                    wishlist: wishlist
+                });
+            }
+            
+            // Reload profile stats to update wishlist count
+            loadProfileStats();
+        };
+
+        // Change Password
+        document.getElementById('changePasswordForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (newPassword !== confirmPassword) {
+                showToast('New passwords do not match', 'danger');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Password should be at least 6 characters', 'danger');
+                return;
+            }
+            
+            // Reauthenticate user
+            const user = auth.currentUser;
+            const credential = firebase.auth.EmailAuthProvider.credential(user.email, currentPassword);
+            
+            user.reauthenticateWithCredential(credential)
+                .then(() => {
+                    // Password is correct, update to new password
+                    return user.updatePassword(newPassword);
+                })
+                .then(() => {
+                    showToast('Password updated successfully!');
+                    document.getElementById('changePasswordForm').reset();
+                })
+                .catch(error => {
+                    let errorMessage = 'Error changing password';
+                    if (error.code === 'auth/wrong-password') {
+                        errorMessage = 'Current password is incorrect';
+                    }
+                    showToast(errorMessage, 'danger');
+                });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            auth.signOut()
+                .then(() => {
+                    window.location.href = 'auth.html';
+                })
+                .catch(error => {
+                    showToast('Error logging out: ' + error.message, 'danger');
+                });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            setupNavigation();
+            
+            // Check authentication
+            auth.onAuthStateChanged((user) => {
+                if (!user) {
+                    window.location.href = 'auth.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

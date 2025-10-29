@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - MegaMallify</title>
+    <meta name="description" content="Your messages - MegaMallify">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0084ff;
+            --secondary-color: #f0f2f5;
+            --border-color: #e4e6eb;
+            --text-primary: #050505;
+            --text-secondary: #65676b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f0f2f5;
+            --bg-hover: #f2f2f2;
+        }
+        
+        body {
+            background-color: var(--bg-secondary);
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .message-container {
+            height: calc(100vh - 140px);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .threads-sidebar {
+            background-color: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .threads-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+        }
+        
+        .thread-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .thread-item:hover {
+            background-color: var(--bg-hover);
+        }
+        
+        .thread-item.active {
+            background-color: #e7f3ff;
+        }
+        
+        .thread-item.unread {
+            background-color: #e7f3ff;
+            font-weight: 500;
+        }
+        
+        .thread-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 20px;
+            color: var(--text-secondary);
+            overflow: hidden;
+        }
+        
+        .thread-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .thread-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .thread-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .thread-preview {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .thread-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-left: 10px;
+        }
+        
+        .thread-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .unread-badge {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background-color: var(--bg-primary);
+        }
+        
+        .chat-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-primary);
+        }
+        
+        .chat-header-info {
+            margin-left: 12px;
+        }
+        
+        .chat-header-name {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .chat-header-status {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .messages-container {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background-color: var(--bg-secondary);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message-row {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        
+        .message-row.own {
+            justify-content: flex-end;
+        }
+        
+        .message-bubble {
+            max-width: 65%;
+            padding: 8px 12px;
+            border-radius: 18px;
+            position: relative;
+            word-wrap: break-word;
+        }
+        
+        .message-bubble.other {
+            background-color: var(--bg-primary);
+            border-bottom-left-radius: 4px;
+        }
+        
+        .message-bubble.own {
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message-image {
+            max-width: 250px;
+            border-radius: 12px;
+            margin-top: 5px;
+        }
+        
+        .message-caption {
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            text-align: right;
+            margin-top: 4px;
+        }
+        
+        .input-area {
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+        }
+        
+        .message-input-container {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 8px 12px;
+        }
+        
+        .message-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 8px 12px;
+        }
+        
+        .input-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .input-action-btn:hover {
+            background-color: var(--bg-hover);
+        }
+        
+        .send-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .send-btn:hover {
+            background-color: #0073e6;
+        }
+        
+        .send-btn:disabled {
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+        
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .mobile-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            display: block;
+            margin: 0 auto 5px;
+        }
+        
+        .no-threads {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        .no-threads i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .no-chat-selected {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .no-chat-selected i {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-bottom-nav {
+                display: flex;
+            }
+            .desktop-nav {
+                display: none !important;
+            }
+            .container.my-4 {
+                margin-bottom: 70px !important;
+            }
+            
+            .threads-sidebar {
+                position: absolute;
+                width: 100%;
+                z-index: 10;
+                height: calc(100% - 60px);
+            }
+            
+            .chat-area {
+                position: absolute;
+                width: 100%;
+                z-index: 20;
+                height: calc(100% - 60px);
+            }
+            
+            .back-to-threads {
+                display: block !important;
+            }
+        }
+        
+        .back-to-threads {
+            display: none;
+            margin-right: 10px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .search-input {
+            padding-left: 35px;
+        }
+        
+        .empty-state {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom desktop-nav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="inbox.html"><i class="fas fa-comments"></i> Messages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="upload.html"><i class="fas fa-upload"></i> Upload</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="index.html" class="btn btn-outline-primary me-2"><i class="fas fa-shopping-cart"></i> Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="inbox.html" class="mobile-nav-item active">
+            <i class="fas fa-comments"></i>
+            <span>Messages</span>
+        </a>
+        <a href="order.html" class="mobile-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Orders</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="message-container">
+                    <div class="row h-100">
+                        <!-- Message Threads Sidebar -->
+                        <div class="col-md-4 p-0 threads-sidebar" id="threadsSidebar">
+                            <div class="threads-header">
+                                <h5 class="mb-3">Messages</h5>
+                                <div class="search-container">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <input type="text" class="form-control search-input" placeholder="Search messages" id="messageSearch">
+                                </div>
+                            </div>
+                            <div id="messageThreads">
+                                <!-- Threads will be loaded here -->
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-primary"></div>
+                                    <p class="mt-2">Loading messages...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Area -->
+                        <div class="col-md-8 p-0 chat-area" id="chatArea">
+                            <div class="chat-header">
+                                <div class="back-to-threads" id="backToThreads">
+                                    <i class="fas fa-arrow-left"></i>
+                                </div>
+                                <div class="thread-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="chat-header-info">
+                                    <div class="chat-header-name" id="chatUserName">Select a conversation</div>
+                                    <div class="chat-header-status" id="chatUserStatus">Choose a message to start chatting</div>
+                                </div>
+                            </div>
+                            
+                            <div class="messages-container" id="messageContainer">
+                                <div class="no-chat-selected">
+                                    <i class="fas fa-comments"></i>
+                                    <h5>Your Messages</h5>
+                                    <p>Select a conversation from the list to start messaging</p>
+                                </div>
+                            </div>
+                            
+                            <div class="input-area">
+                                <div class="message-input-container">
+                                    <div class="input-action-btn" id="fileUploadBtn">
+                                        <i class="fas fa-paperclip"></i>
+                                    </div>
+                                    <input type="file" id="messageFileInput" class="d-none" accept="image/*">
+                                    <input type="text" class="message-input" id="messageInput" placeholder="Type a message..." disabled>
+                                    <div class="input-action-btn" id="emojiBtn">
+                                        <i class="far fa-smile"></i>
+                                    </div>
+                                    <div class="input-action-btn send-btn" id="sendMessageBtn" disabled>
+                                        <i class="fas fa-paper-plane"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        
+        let currentUser = null;
+        let currentMessageThreadId = null;
+        let currentThreadData = null;
+        
+        // Auth state listener
+        auth.onAuthStateChanged((user) => {
+            currentUser = user;
+            if (user) {
+                loadMessageThreads();
+            } else {
+                document.getElementById('messageThreads').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-lock"></i>
+                        <h5>Please Login</h5>
+                        <p>You need to login to view your messages</p>
+                        <a href="index.html" class="btn btn-primary mt-2">Go to Homepage</a>
+                    </div>`;
+            }
+        });
+        
+        // Load message threads
+        function loadMessageThreads() {
+            const threadsContainer = document.getElementById('messageThreads');
+            threadsContainer.innerHTML = '<div class="text-center py-3"><div class="spinner-border"></div></div>';
+            
+            db.collection('messages')
+                .where('participants', 'array-contains', currentUser.uid)
+                .orderBy('lastMessageTime', 'desc')
+                .get()
+                .then(snapshot => {
+                    threadsContainer.innerHTML = '';
+                    
+                    if (snapshot.empty) {
+                        threadsContainer.innerHTML = `
+                            <div class="empty-state">
+                                <i class="fas fa-comments"></i>
+                                <h5>No messages yet</h5>
+                                <p>Start a conversation with a seller</p>
+                            </div>`;
+                        return;
+                    }
+                    
+                    let unreadCount = 0;
+                    
+                    snapshot.forEach(doc => {
+                        const thread = doc.data();
+                        const otherUserId = thread.participants.find(id => id !== currentUser.uid);
+                        const otherUserName = thread.participantNames?.[otherUserId] || 'User';
+                        const isUnread = thread.lastSenderId !== currentUser.uid && 
+                                       (!thread.lastSeen || !thread.lastSeen[currentUser.uid] || 
+                                        thread.lastSeen[currentUser.uid] < thread.lastMessageTime);
+                        
+                        if (isUnread) unreadCount++;
+                        
+                        const item = document.createElement('div');
+                        item.className = `thread-item ${isUnread ? 'unread' : ''} ${currentMessageThreadId === doc.id ? 'active' : ''}`;
+                        item.setAttribute('data-thread-id', doc.id);
+                        item.innerHTML = `
+                            <div class="thread-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="thread-info">
+                                <div class="thread-name">${otherUserName}</div>
+                                <div class="thread-preview">${thread.lastMessage}</div>
+                            </div>
+                            <div class="thread-meta">
+                                <div class="thread-time">${formatTime(thread.lastMessageTime?.toDate())}</div>
+                                ${isUnread ? '<div class="unread-badge">1</div>' : ''}
+                            </div>`;
+                        item.onclick = () => {
+                            loadMessages(doc.id, otherUserName);
+                            // On mobile, show chat area and hide threads
+                            if (window.innerWidth <= 768) {
+                                document.getElementById('threadsSidebar').style.display = 'none';
+                                document.getElementById('chatArea').style.display = 'flex';
+                            }
+                        };
+                        threadsContainer.appendChild(item);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading messages:', error);
+                    threadsContainer.innerHTML = '<div class="text-center py-3 text-danger">Error loading messages</div>';
+                });
+        }
+        
+        // Load messages for a thread
+        function loadMessages(threadId, userName) {
+            currentMessageThreadId = threadId;
+            currentThreadData = { userName };
+            
+            // Update chat header
+            document.getElementById('chatUserName').textContent = userName;
+            document.getElementById('chatUserStatus').textContent = 'Online';
+            
+            // Enable input
+            document.getElementById('messageInput').disabled = false;
+            document.getElementById('sendMessageBtn').disabled = false;
+            document.getElementById('fileUploadBtn').disabled = false;
+            
+            // Mark as read
+            db.collection('messages').doc(threadId).update({
+                [`lastSeen.${currentUser.uid}`]: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            
+            const messagesContainer = document.getElementById('messageContainer');
+            messagesContainer.innerHTML = '<div class="text-center py-3"><div class="spinner-border"></div></div>';
+            
+            db.collection('messages').doc(threadId).collection('conversation')
+                .orderBy('timestamp')
+                .get()
+                .then(snapshot => {
+                    messagesContainer.innerHTML = '';
+                    
+                    if (snapshot.empty) {
+                        messagesContainer.innerHTML = '<div class="text-center py-3 text-muted">No messages in this conversation</div>';
+                        return;
+                    }
+                    
+                    snapshot.forEach(doc => {
+                        const msg = doc.data();
+                        const isMe = msg.senderId === currentUser.uid;
+                        
+                        const messageRow = document.createElement('div');
+                        messageRow.className = `message-row ${isMe ? 'own' : ''}`;
+                        
+                        if (msg.type === 'image') {
+                            messageRow.innerHTML = `
+                                <div class="message-bubble ${isMe ? 'own' : 'other'}">
+                                    <div>${msg.senderName}</div>
+                                    <img src="${msg.content}" class="message-image">
+                                    ${msg.caption ? `<div class="message-caption">${msg.caption}</div>` : ''}
+                                    <div class="message-time">${formatTime(msg.timestamp?.toDate())}</div>
+                                </div>`;
+                        } else {
+                            messageRow.innerHTML = `
+                                <div class="message-bubble ${isMe ? 'own' : 'other'}">
+                                    <div>${msg.senderName}</div>
+                                    <div>${msg.content}</div>
+                                    <div class="message-time">${formatTime(msg.timestamp?.toDate())}</div>
+                                </div>`;
+                        }
+                        
+                        messagesContainer.appendChild(messageRow);
+                    });
+                    
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    loadMessageThreads(); // Refresh thread list to update read status
+                })
+                .catch(error => {
+                    console.error('Error loading messages:', error);
+                    messagesContainer.innerHTML = '<div class="text-center py-3 text-danger">Error loading conversation</div>';
+                });
+        }
+        
+        // Send message
+        function sendMessage() {
+            const text = document.getElementById('messageInput').value.trim();
+            if (!text || !currentMessageThreadId) return;
+            
+            const threadRef = db.collection('messages').doc(currentMessageThreadId);
+            threadRef.collection('conversation').add({
+                content: text,
+                senderId: currentUser.uid,
+                senderName: currentUser.displayName || currentUser.email,
+                type: 'text',
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            
+            threadRef.update({ 
+                lastMessage: text, 
+                lastMessageTime: firebase.firestore.FieldValue.serverTimestamp(),
+                lastSenderId: currentUser.uid
+            });
+            
+            document.getElementById('messageInput').value = '';
+        }
+        
+        // File upload for messages
+        document.getElementById('fileUploadBtn').addEventListener('click', () => {
+            document.getElementById('messageFileInput').click();
+        });
+        
+        document.getElementById('messageFileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file || !currentMessageThreadId) return;
+            
+            if (file.type.startsWith('image/')) {
+                const cloudName = "drypr8qgc";
+                const uploadPreset = "ml_default";
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', uploadPreset);
+                
+                fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    const imageUrl = data.secure_url;
+                    const caption = prompt("Add a caption (optional):") || "";
+                    
+                    const threadRef = db.collection('messages').doc(currentMessageThreadId);
+                    threadRef.collection('conversation').add({
+                        content: imageUrl,
+                        caption: caption,
+                        senderId: currentUser.uid,
+                        senderName: currentUser.displayName || currentUser.email,
+                        type: 'image',
+                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    
+                    threadRef.update({ 
+                        lastMessage: caption || "Sent an image", 
+                        lastMessageTime: firebase.firestore.FieldValue.serverTimestamp(),
+                        lastSenderId: currentUser.uid
+                    });
+                    
+                    document.getElementById('messageFileInput').value = '';
+                    loadMessages(currentMessageThreadId, currentThreadData.userName);
+                })
+                .catch(error => {
+                    alert("Error uploading image: " + error.message);
+                });
+            } else {
+                alert("Only image files are supported for now");
+            }
+        });
+        
+        // Event listeners
+        document.getElementById('sendMessageBtn').addEventListener('click', sendMessage);
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        // Back to threads on mobile
+        document.getElementById('backToThreads').addEventListener('click', () => {
+            document.getElementById('threadsSidebar').style.display = 'block';
+            document.getElementById('chatArea').style.display = 'none';
+        });
+        
+        // Helper function to format time
+        function formatTime(date) {
+            if (!date) return '';
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins}m ago`;
+            if (diffHours < 24) return `${diffHours}h ago`;
+            if (diffDays < 7) return `${diffDays}d ago`;
+            return date.toLocaleDateString();
+        }
+    </script>
+</body>
+</html>

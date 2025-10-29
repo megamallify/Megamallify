@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - MegaMallify</title>
+    <meta name="description" content="MegaMallify - Page not found. Return to our online marketplace for quality products in Bangladesh.">
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e0651f;
+            border-color: #e0651f;
+        }
+        
+        .error-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+        
+        .error-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 2rem;
+        }
+        
+        .error-icon {
+            font-size: 8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .error-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .error-subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .error-description {
+            color: #777;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+        
+        .quick-links {
+            margin-top: 2rem;
+        }
+        
+        .quick-links h5 {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .quick-links a {
+            display: inline-block;
+            margin: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .quick-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background-color: #f8f9fa;
+            padding: 2rem 0;
+            margin-top: auto;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: #ddd;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 10px;
+            color: #333;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .error-icon {
+                font-size: 5rem;
+            }
+            
+            .error-title {
+                font-size: 2rem;
+            }
+            
+            .error-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+        
+        [data-bs-theme="dark"] {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        
+        [data-bs-theme="dark"] .error-title {
+            color: #f0f0f0;
+        }
+        
+        [data-bs-theme="dark"] .error-subtitle {
+            color: #b0b0b0;
+        }
+        
+        [data-bs-theme="dark"] .error-description {
+            color: #a0a0a0;
+        }
+        
+        [data-bs-theme="dark"] .footer {
+            background-color: #1e1e1e;
+            border-top-color: #333;
+        }
+        
+        [data-bs-theme="dark"] .social-links a {
+            background: #333;
+            color: #e0e0e0;
+        }
+        
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+        
+        .theme-toggle:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-store"></i> MegaMallify</a>
+            <div class="d-flex align-items-center">
+                <div class="me-3 theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+                <a href="/" class="btn btn-outline-primary"><i class="fas fa-home me-1"></i> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 404 Error Content -->
+    <div class="error-container">
+        <div class="error-content">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h1 class="error-title">404</h1>
+            <h2 class="error-subtitle">Page Not Found</h2>
+            <p class="error-description">
+                We're sorry, but the page you're looking for doesn't exist. It might have been moved, deleted, or you may have entered the wrong URL.
+            </p>
+            
+            <!-- Search Box -->
+            <div class="search-box">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search for products..." id="searchInput">
+                    <button class="btn btn-primary" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home me-2"></i> Go to Homepage
+                </a>
+                <a href="/#download" class="btn btn-outline-primary">
+                    <i class="fas fa-download me-2"></i> Download App
+                </a>
+                <button class="btn btn-outline-secondary" onclick="history.back()">
+                    <i class="fas fa-arrow-left me-2"></i> Go Back
+                </button>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <h5>Quick Links</h5>
+                <a href="/#categories">Categories</a>
+                <a href="/#trending">Trending Products</a>
+                <a href="/#about">About Us</a>
+                <a href="/#contact">Contact Us</a>
+                <a href="/#help">Help & Support</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h5>MegaMallify</h5>
+                    <p>Your trusted online marketplace for all your shopping needs.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61578220781244" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/megamallify/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/facetubebd" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com/@megamallify?si=Iz9ZVNmYMuixRQ8s" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> megamallify@gmail.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +8801735329300</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Bangladesh, Sunamganj, South Sunamganj, Shantiganj</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 MegaMallify. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Theme Management
+        const initTheme = () => {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.getElementById('themeToggle').innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+        
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            initTheme();
+        });
+        
+        // Search Functionality
+        document.getElementById('searchBtn').addEventListener('click', performSearch);
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+        
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            if (searchTerm) {
+                // Redirect to main site with search parameter
+                window.location.href = `/?search=${encodeURIComponent(searchTerm)}`;
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+</body>
+</html>

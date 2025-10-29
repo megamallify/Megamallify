@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Products - MegaMallify</title>
+    <meta name="description" content="Upload products - MegaMallify">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .drop-zone {
+            border: 2px dashed #dee2e6;
+            border-radius: 0.375rem;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .drop-zone:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .drop-zone.active {
+            border-color: var(--primary-color);
+            background-color: rgba(245, 114, 36, 0.05);
+        }
+        
+        .product-card {
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .mobile-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            display: block;
+            margin: 0 auto 5px;
+        }
+        
+        /* New Styles for Enhanced Features */
+        .image-preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .image-preview {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(220, 53, 69, 0.8);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        
+        .color-variant-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .stock-location-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .offer-time-input {
+            max-width: 200px;
+        }
+        
+        .variant-image-preview {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-bottom-nav {
+                display: flex;
+            }
+            .desktop-nav {
+                display: none !important;
+            }
+            .container.my-4 {
+                margin-bottom: 70px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom desktop-nav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="inbox.html"><i class="fas fa-inbox"></i> Inbox</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="upload.html"><i class="fas fa-upload"></i> Upload</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="index.html" class="btn btn-outline-primary me-2"><i class="fas fa-shopping-cart"></i> Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="inbox.html" class="mobile-nav-item">
+            <i class="fas fa-inbox"></i>
+            <span>Inbox</span>
+        </a>
+        <a href="order.html" class="mobile-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Orders</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-upload me-2"></i>Seller Dashboard - Upload Products</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Add New Product</h6>
+                                <form id="productForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Product Name</label>
+                                        <input type="text" class="form-control" id="productName" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Price (৳)</label>
+                                        <input type="number" class="form-control" id="productPrice" min="0" step="0.01" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Discount (%)</label>
+                                        <input type="number" class="form-control" id="productDiscount" min="0" max="100" value="0">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-select" id="productCategory" required>
+                                            <option value="">Select Category</option>
+                                            <option value="electronics">Electronics</option>
+                                            <option value="fashion">Fashion</option>
+                                            <option value="home">Home & Kitchen</option>
+                                            <option value="beauty">Beauty & Health</option>
+                                            <option value="sports">Sports & Outdoors</option>
+                                            <option value="toys">Toys & Games</option>
+                                            <option value="automotive">Automotive</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Brand</label>
+                                        <input type="text" class="form-control" id="productBrand" placeholder="Brand name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-control" id="productDescription" rows="3" placeholder="Describe your product..."></textarea>
+                                    </div>
+                                    
+                                    <!-- Product Images Section -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Product Images</label>
+                                        <div class="drop-zone" id="dropZone">
+                                            <p>Drag & drop multiple images here or click to browse</p>
+                                            <input type="file" class="d-none" id="productImages" multiple accept="image/*">
+                                            <div id="imagesPreview" class="image-preview-container"></div>
+                                        </div>
+                                        <div class="progress mt-2 d-none" id="uploadProgress">
+                                            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Color Variants Section -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Color Variants</label>
+                                        <div id="colorVariants">
+                                            <div class="color-variant-item mb-2">
+                                                <div class="row g-2 align-items-center">
+                                                    <div class="col-md-3">
+                                                        <input type="color" class="form-control form-control-color" value="#000000">
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <input type="text" class="form-control" placeholder="Color name">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <input type="number" class="form-control" placeholder="Extra price" min="0" step="0.01">
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <button type="button" class="btn btn-sm btn-danger remove-color"><i class="fas fa-times"></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="addColorVariant">
+                                            <i class="fas fa-plus me-1"></i> Add Color Variant
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Stock & Location Section -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Stock & Location</label>
+                                        <div id="stockLocations">
+                                            <div class="stock-location-item">
+                                                <div class="row g-2">
+                                                    <div class="col-md-4">
+                                                        <input type="text" class="form-control" placeholder="Location (e.g. Dhaka)">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <input type="number" class="form-control" placeholder="Stock" min="0">
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <input type="number" class="form-control" placeholder="Delivery Days" min="1">
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <button type="button" class="btn btn-sm btn-danger remove-stock"><i class="fas fa-times"></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="addStockLocation">
+                                            <i class="fas fa-plus me-1"></i> Add Stock Location
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Offer Time Section -->
+                                    <div class="mb-3">
+                                        <label class="form-label">Offer Time (Optional)</label>
+                                        <div class="row g-2">
+                                            <div class="col-md-6">
+                                                <label class="form-label small">Offer Start Time</label>
+                                                <input type="datetime-local" class="form-control" id="offerStartTime">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small">Offer End Time</label>
+                                                <input type="datetime-local" class="form-control" id="offerEndTime">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary">Add Product</button>
+                                </form>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Your Products</h6>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Search your products..." id="productSearch">
+                                </div>
+                                <div class="list-group" id="sellerProducts" style="max-height: 600px; overflow-y: auto;">
+                                    <div class="text-center py-3">
+                                        <div class="spinner-border text-primary"></div>
+                                        <p class="mt-2">Loading your products...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        
+        let currentUser = null;
+        let uploadedImages = [];
+        
+        // Auth state listener
+        auth.onAuthStateChanged((user) => {
+            currentUser = user;
+            if (user) {
+                // Check if user is a seller
+                checkSellerStatus();
+            } else {
+                document.getElementById('sellerProducts').innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-user-lock fa-3x text-muted mb-3"></i>
+                        <h5>Please Login</h5>
+                        <p>You need to login to upload products</p>
+                        <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+                    </div>`;
+            }
+        });
+        
+        // Check if user is a seller
+        function checkSellerStatus() {
+            db.collection('users').doc(currentUser.uid).get()
+                .then(doc => {
+                    if (doc.exists) {
+                        const userData = doc.data();
+                        if (userData.role === 'seller') {
+                            setupDragAndDrop();
+                            loadSellerProducts(currentUser.uid);
+                            setupDynamicForms();
+                        } else {
+                            document.getElementById('sellerProducts').innerHTML = `
+                                <div class="text-center py-5">
+                                    <i class="fas fa-store-slash fa-3x text-muted mb-3"></i>
+                                    <h5>Seller Account Required</h5>
+                                    <p>You need a seller account to upload products</p>
+                                    <p class="small text-muted">Please update your account type in your profile settings</p>
+                                    <a href="profile.html" class="btn btn-primary">Go to Profile</a>
+                                </div>`;
+                            document.getElementById('productForm').style.display = 'none';
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking seller status:', error);
+                });
+        }
+        
+        // Setup dynamic form elements
+        function setupDynamicForms() {
+            // Add Color Variant
+            document.getElementById('addColorVariant').addEventListener('click', function() {
+                const colorVariants = document.getElementById('colorVariants');
+                const newVariant = document.createElement('div');
+                newVariant.className = 'color-variant-item mb-2';
+                newVariant.innerHTML = `
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-3">
+                            <input type="color" class="form-control form-control-color" value="#${Math.floor(Math.random()*16777215).toString(16)}">
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="Color name">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="number" class="form-control" placeholder="Extra price" min="0" step="0.01">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-sm btn-danger remove-color"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                `;
+                colorVariants.appendChild(newVariant);
+                
+                // Add event listener to remove button
+                newVariant.querySelector('.remove-color').addEventListener('click', function() {
+                    if (colorVariants.children.length > 1) {
+                        colorVariants.removeChild(newVariant);
+                    }
+                });
+            });
+            
+            // Add Stock Location
+            document.getElementById('addStockLocation').addEventListener('click', function() {
+                const stockLocations = document.getElementById('stockLocations');
+                const newLocation = document.createElement('div');
+                newLocation.className = 'stock-location-item';
+                newLocation.innerHTML = `
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="Location (e.g. Dhaka)">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="number" class="form-control" placeholder="Stock" min="0">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="number" class="form-control" placeholder="Delivery Days" min="1">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-sm btn-danger remove-stock"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                `;
+                stockLocations.appendChild(newLocation);
+                
+                // Add event listener to remove button
+                newLocation.querySelector('.remove-stock').addEventListener('click', function() {
+                    if (stockLocations.children.length > 1) {
+                        stockLocations.removeChild(newLocation);
+                    }
+                });
+            });
+            
+            // Initialize remove buttons for existing elements
+            document.querySelectorAll('.remove-color').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (document.getElementById('colorVariants').children.length > 1) {
+                        this.closest('.color-variant-item').remove();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.remove-stock').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (document.getElementById('stockLocations').children.length > 1) {
+                        this.closest('.stock-location-item').remove();
+                    }
+                });
+            });
+        }
+        
+        // Setup drag and drop for multiple images
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('productImages');
+            const imagesPreview = document.getElementById('imagesPreview');
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropZone.classList.add('active');
+            }
+            
+            function unhighlight() {
+                dropZone.classList.remove('active');
+            }
+            
+            dropZone.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }
+            
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+            
+            function handleFiles(files) {
+                [...files].forEach(file => {
+                    if (!file.type.startsWith('image/')) return;
+                    
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const imageUrl = e.target.result;
+                        uploadedImages.push({
+                            file: file,
+                            url: imageUrl
+                        });
+                        
+                        const imagePreview = document.createElement('div');
+                        imagePreview.className = 'image-preview';
+                        imagePreview.innerHTML = `
+                            <img src="${imageUrl}" alt="Preview">
+                            <div class="remove-image" onclick="removeImage(${uploadedImages.length - 1})">
+                                <i class="fas fa-times"></i>
+                            </div>
+                        `;
+                        
+                        imagesPreview.appendChild(imagePreview);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+            
+            dropZone.addEventListener('click', () => {
+                fileInput.click();
+            });
+        }
+        
+        // Remove image from preview and uploadedImages array
+        window.removeImage = function(index) {
+            uploadedImages.splice(index, 1);
+            updateImagesPreview();
+        };
+        
+        // Update images preview after removal
+        function updateImagesPreview() {
+            const imagesPreview = document.getElementById('imagesPreview');
+            imagesPreview.innerHTML = '';
+            
+            uploadedImages.forEach((image, index) => {
+                const imagePreview = document.createElement('div');
+                imagePreview.className = 'image-preview';
+                imagePreview.innerHTML = `
+                    <img src="${image.url}" alt="Preview">
+                    <div class="remove-image" onclick="removeImage(${index})">
+                        <i class="fas fa-times"></i>
+                    </div>
+                `;
+                
+                imagesPreview.appendChild(imagePreview);
+            });
+        }
+        
+        // Product form submission
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('productName').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const discount = parseFloat(document.getElementById('productDiscount').value) || 0;
+            const category = document.getElementById('productCategory').value;
+            const brand = document.getElementById('productBrand').value;
+            const description = document.getElementById('productDescription').value;
+            const offerStartTime = document.getElementById('offerStartTime').value;
+            const offerEndTime = document.getElementById('offerEndTime').value;
+            
+            // Collect color variants
+            const colorVariants = [];
+            document.querySelectorAll('.color-variant-item').forEach(item => {
+                const colorInput = item.querySelector('input[type="color"]');
+                const nameInput = item.querySelector('input[type="text"]');
+                const priceInput = item.querySelector('input[type="number"]');
+                
+                if (colorInput && nameInput && priceInput) {
+                    colorVariants.push({
+                        color: colorInput.value,
+                        name: nameInput.value || 'Default',
+                        extraPrice: parseFloat(priceInput.value) || 0
+                    });
+                }
+            });
+            
+            // Collect stock locations
+            const stockLocations = [];
+            document.querySelectorAll('.stock-location-item').forEach(item => {
+                const locationInput = item.querySelector('input[type="text"]');
+                const stockInput = item.querySelectorAll('input[type="number"]')[0];
+                const deliveryInput = item.querySelectorAll('input[type="number"]')[1];
+                
+                if (locationInput && stockInput && deliveryInput) {
+                    stockLocations.push({
+                        location: locationInput.value || 'Main Warehouse',
+                        stock: parseInt(stockInput.value) || 0,
+                        deliveryDays: parseInt(deliveryInput.value) || 3
+                    });
+                }
+            });
+            
+            if (!currentUser) {
+                alert("Please login to add a product.");
+                return;
+            }
+            
+            if (!name || !price || !category) {
+                alert("Product Name, Price, and Category are required.");
+                return;
+            }
+            
+            if (uploadedImages.length === 0) {
+                alert("Please upload at least one product image.");
+                return;
+            }
+            
+            try {
+                const imageUrls = [];
+                const progressDiv = document.getElementById('uploadProgress');
+                const progressBar = progressDiv.querySelector('.progress-bar');
+                
+                // Upload all images to Cloudinary
+                for (let i = 0; i < uploadedImages.length; i++) {
+                    const image = uploadedImages[i];
+                    
+                    progressDiv.classList.remove('d-none');
+                    progressBar.style.width = `${((i + 1) / uploadedImages.length) * 100}%`;
+                    
+                    const cloudName = "drypr8qgc";
+                    const uploadPreset = "ml_default";
+                    const formData = new FormData();
+                    formData.append('file', image.file);
+                    formData.append('upload_preset', uploadPreset);
+                    
+                    const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) throw new Error('Cloudinary upload failed');
+                    
+                    const data = await response.json();
+                    imageUrls.push(data.secure_url);
+                }
+                
+                progressBar.style.width = '100%';
+                
+                // Prepare product data
+                const productData = {
+                    name: name,
+                    price: price,
+                    discount: discount,
+                    category: category,
+                    brand: brand,
+                    description: description,
+                    imageUrls: imageUrls,
+                    colorVariants: colorVariants,
+                    stockLocations: stockLocations,
+                    sellerId: currentUser.uid,
+                    sellerEmail: currentUser.email,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    views: 0,
+                    rating: 0,
+                    reviewCount: 0,
+                    status: 'active'
+                };
+                
+                // Add offer time if provided
+                if (offerStartTime && offerEndTime) {
+                    productData.offerStartTime = new Date(offerStartTime);
+                    productData.offerEndTime = new Date(offerEndTime);
+                }
+                
+                await db.collection('products').add(productData);
+                
+                // Reset form
+                e.target.reset();
+                uploadedImages = [];
+                updateImagesPreview();
+                progressDiv.classList.add('d-none');
+                progressBar.style.width = '0%';
+                
+                alert('Product added successfully!');
+                loadSellerProducts(currentUser.uid);
+                
+            } catch (error) {
+                console.error("Error adding product:", error);
+                alert('Error adding product: ' + error.message);
+                document.getElementById('uploadProgress').classList.add('d-none');
+            }
+        });
+        
+        // Load seller products
+        function loadSellerProducts(sellerId) {
+            const list = document.getElementById('sellerProducts');
+            list.innerHTML = '<div class="text-center py-3"><div class="spinner-border"></div></div>';
+            
+            db.collection('products')
+                .where('sellerId', '==', sellerId)
+                .orderBy('createdAt', 'desc')
+                .get()
+                .then(snapshot => {
+                    list.innerHTML = '';
+                    
+                    if (snapshot.empty) {
+                        list.innerHTML = `
+                            <div class="text-center py-5 text-muted">
+                                <i class="fas fa-box-open fa-3x mb-3"></i>
+                                <p>You have no products listed yet</p>
+                                <small>Add your first product using the form</small>
+                            </div>`;
+                        return;
+                    }
+                    
+                    snapshot.forEach(doc => {
+                        const product = doc.data();
+                        const item = document.createElement('div');
+                        item.className = 'list-group-item';
+                        item.innerHTML = `
+                            <div class="d-flex align-items-center">
+                                <img src="${product.imageUrls && product.imageUrls.length > 0 ? product.imageUrls[0] : 'https://via.placeholder.com/60'}" 
+                                     class="rounded me-3" width="60" height="60" style="object-fit: cover;">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h6 class="mb-1">${product.name}</h6>
+                                            <p class="mb-1 text-muted small">${product.category} • ${product.views || 0} views</p>
+                                            <div class="d-flex align-items-center">
+                                                <span class="text-primary fw-bold">৳${product.price}</span>
+                                                ${product.discount > 0 ? `
+                                                    <span class="badge bg-danger ms-2">${product.discount}% OFF</span>
+                                                ` : ''}
+                                                <span class="badge bg-success ms-2">${product.rating || 'N/A'} ★</span>
+                                                ${product.colorVariants && product.colorVariants.length > 0 ? `
+                                                    <span class="badge bg-info ms-2">${product.colorVariants.length} colors</span>
+                                                ` : ''}
+                                            </div>
+                                        </div>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary edit-product" data-id="${doc.id}">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger delete-product" data-id="${doc.id}">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        list.appendChild(item);
+                    });
+                    
+                    // Add event listeners for edit and delete buttons
+                    document.querySelectorAll('.edit-product').forEach(btn => {
+                        btn.addEventListener('click', () => editProduct(btn.dataset.id));
+                    });
+                    
+                    document.querySelectorAll('.delete-product').forEach(btn => {
+                        btn.addEventListener('click', () => deleteProduct(btn.dataset.id));
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading products:', error);
+                    list.innerHTML = '<div class="alert alert-danger">Error loading products</div>';
+                });
+        }
+        
+        // Edit product
+        function editProduct(productId) {
+            db.collection('products').doc(productId).get()
+                .then(doc => {
+                    if (doc.exists) {
+                        const product = doc.data();
+                        
+                        // Populate the form with product data
+                        document.getElementById('productName').value = product.name;
+                        document.getElementById('productPrice').value = product.price;
+                        document.getElementById('productDiscount').value = product.discount || 0;
+                        document.getElementById('productCategory').value = product.category;
+                        document.getElementById('productBrand').value = product.brand || '';
+                        document.getElementById('productDescription').value = product.description || '';
+                        
+                        // Set offer times if available
+                        if (product.offerStartTime) {
+                            document.getElementById('offerStartTime').value = product.offerStartTime.toDate().toISOString().slice(0, 16);
+                        }
+                        if (product.offerEndTime) {
+                            document.getElementById('offerEndTime').value = product.offerEndTime.toDate().toISOString().slice(0, 16);
+                        }
+                        
+                        // Show the image previews if exists
+                        const preview = document.getElementById('imagesPreview');
+                        preview.innerHTML = '';
+                        uploadedImages = [];
+                        
+                        if (product.imageUrls && product.imageUrls.length > 0) {
+                            product.imageUrls.forEach(url => {
+                                uploadedImages.push({
+                                    url: url,
+                                    file: null // We don't have the original file when editing
+                                });
+                                
+                                const img = document.createElement('div');
+                                img.className = 'image-preview';
+                                img.innerHTML = `
+                                    <img src="${url}" alt="Preview">
+                                    <div class="remove-image" onclick="removeImage(${uploadedImages.length - 1})">
+                                        <i class="fas fa-times"></i>
+                                    </div>
+                                `;
+                                preview.appendChild(img);
+                            });
+                        }
+                        
+                        // Populate color variants
+                        const colorVariantsContainer = document.getElementById('colorVariants');
+                        colorVariantsContainer.innerHTML = '';
+                        
+                        if (product.colorVariants && product.colorVariants.length > 0) {
+                            product.colorVariants.forEach(variant => {
+                                const variantElement = document.createElement('div');
+                                variantElement.className = 'color-variant-item mb-2';
+                                variantElement.innerHTML = `
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-md-3">
+                                            <input type="color" class="form-control form-control-color" value="${variant.color}">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <input type="text" class="form-control" placeholder="Color name" value="${variant.name}">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="number" class="form-control" placeholder="Extra price" min="0" step="0.01" value="${variant.extraPrice || 0}">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-sm btn-danger remove-color"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                `;
+                                colorVariantsContainer.appendChild(variantElement);
+                            });
+                        } else {
+                            // Add default color variant
+                            const defaultVariant = document.createElement('div');
+                            defaultVariant.className = 'color-variant-item mb-2';
+                            defaultVariant.innerHTML = `
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-md-3">
+                                        <input type="color" class="form-control form-control-color" value="#000000">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" placeholder="Color name">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="number" class="form-control" placeholder="Extra price" min="0" step="0.01">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button type="button" class="btn btn-sm btn-danger remove-color"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            `;
+                            colorVariantsContainer.appendChild(defaultVariant);
+                        }
+                        
+                        // Populate stock locations
+                        const stockLocationsContainer = document.getElementById('stockLocations');
+                        stockLocationsContainer.innerHTML = '';
+                        
+                        if (product.stockLocations && product.stockLocations.length > 0) {
+                            product.stockLocations.forEach(location => {
+                                const locationElement = document.createElement('div');
+                                locationElement.className = 'stock-location-item';
+                                locationElement.innerHTML = `
+                                    <div class="row g-2">
+                                        <div class="col-md-4">
+                                            <input type="text" class="form-control" placeholder="Location (e.g. Dhaka)" value="${location.location}">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="number" class="form-control" placeholder="Stock" min="0" value="${location.stock}">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="number" class="form-control" placeholder="Delivery Days" min="1" value="${location.deliveryDays}">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-sm btn-danger remove-stock"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                `;
+                                stockLocationsContainer.appendChild(locationElement);
+                            });
+                        } else {
+                            // Add default stock location
+                            const defaultLocation = document.createElement('div');
+                            defaultLocation.className = 'stock-location-item';
+                            defaultLocation.innerHTML = `
+                                <div class="row g-2">
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" placeholder="Location (e.g. Dhaka)">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="number" class="form-control" placeholder="Stock" min="0">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="number" class="form-control" placeholder="Delivery Days" min="1">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button type="button" class="btn btn-sm btn-danger remove-stock"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            `;
+                            stockLocationsContainer.appendChild(defaultLocation);
+                        }
+                        
+                        // Re-initialize remove buttons
+                        setupDynamicForms();
+                        
+                        // Change form to update mode
+                        const form = document.getElementById('productForm');
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        submitBtn.textContent = 'Update Product';
+                        submitBtn.classList.remove('btn-primary');
+                        submitBtn.classList.add('btn-warning');
+                        
+                        // Store the product ID for update
+                        form.dataset.editId = productId;
+                        
+                        alert("Edit mode activated. Update the product details and click 'Update Product'.");
+                    }
+                })
+                .catch(error => {
+                    alert('Error loading product: ' + error.message);
+                });
+        }
+        
+        // Delete product
+        function deleteProduct(productId) {
+            if (confirm("Are you sure you want to delete this product? This action cannot be undone.")) {
+                db.collection('products').doc(productId).delete()
+                    .then(() => {
+                        alert("Product deleted successfully");
+                        loadSellerProducts(currentUser.uid);
+                    })
+                    .catch(error => {
+                        alert("Error deleting product: " + error.message);
+                    });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!-- 📁 ai-content-optimizer.html -->
+<script>
+class AIContentSEO {
+    constructor() {
+        this.contentScore = 0;
+        this.optimizationTips = [];
+    }
+
+    // AI Content Analysis
+    analyzeContentQuality() {
+        const content = document.body.innerText;
+        
+        // Content Length Score (Wikipedia Style)
+        if (content.length > 2000) this.contentScore += 30;
+        else if (content.length > 1000) this.contentScore += 20;
+        
+        // Keyword Density Analysis
+        const keywordDensity = this.calculateKeywordDensity();
+        if (keywordDensity > 0.5 && keywordDensity < 2.5) {
+            this.contentScore += 25;
+        }
+        
+        // Readability Score
+        const readability = this.calculateReadability();
+        this.contentScore += readability;
+        
+        // LSI Keywords Presence
+        const lsiScore = this.checkLSIKeywords();
+        this.contentScore += lsiScore;
+        
+        return this.contentScore;
+    }
+
+    // Latent Semantic Indexing Keywords
+    checkLSIKeywords() {
+        const mainKeyword = "অনলাইন শপিং বাংলাদেশ";
+        const lsiKeywords = [
+            "ইকমার্স বাংলাদেশ", "অনলাইন মার্কেটপ্লেস", "ক্যাশ অন ডেলিভারি",
+            "ফ্রি শিপিং", "ইলেকট্রনিক্স বাংলাদেশ", "ফ্যাশন শপিং",
+            "হোম অ্যাপ্লায়েন্স", "বাংলাদেশ শপিং", "অনলাইন পেমেন্ট"
+        ];
+        
+        let lsiCount = 0;
+        lsiKeywords.forEach(keyword => {
+            if (document.body.innerText.includes(keyword)) lsiCount++;
+        });
+        
+        return (lsiCount / lsiKeywords.length) * 20;
+    }
+
+    // Content Gap Analysis
+    findContentGaps() {
+        const competitorKeywords = [
+            "daraz.com.bd", "pickaboo.com", "ajkerdeal.com",
+            "ইলেকট্রনিক্স কিনুন", "মোবাইল ফোন বাংলাদেশ",
+            "ল্যাপটপ প্রাইস বাংলাদেশ", "ফ্যাশন শপিং অনলাইন"
+        ];
+        
+        const missingKeywords = competitorKeywords.filter(keyword => 
+            !document.body.innerText.includes(keyword)
+        );
+        
+        return missingKeywords;
+    }
+}
+
+// Implementation
+const aiSEO = new AIContentSEO();
+const score = aiSEO.analyzeContentQuality();
+const gaps = aiSEO.findContentGaps();
+</script>

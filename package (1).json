@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "build": "node generateProducts.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "firebase": "^9.6.0",
+    "node-fetch": "^3.3.2"
+  }
+}

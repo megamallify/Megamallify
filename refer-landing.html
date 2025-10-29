@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to MegaMallify - Referral Program</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .referral-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .reward-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .reward-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(245, 114, 36, 0.3);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cta-buttons .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            margin: 5px 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-badge {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin: 5px;
+            display: inline-block;
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0;
+        }
+        
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store me-2"></i> MegaMallify
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="auth.html">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="referral-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="floating-animation">
+                        <i class="fas fa-gift fa-4x mb-4 text-white"></i>
+                    </div>
+                    <h1 class="display-4 fw-bold mb-4">🎉 Welcome to MegaMallify!</h1>
+                    <p class="lead mb-4">Your friend has invited you to join Bangladesh's favorite online marketplace</p>
+                    <div class="pulse-animation">
+                        <span class="feature-badge"><i class="fas fa-bolt me-2"></i>Special Welcome Bonus</span>
+                        <span class="feature-badge"><i class="fas fa-shipping-fast me-2"></i>Free Delivery</span>
+                        <span class="feature-badge"><i class="fas fa-shield-alt me-2"></i>Secure Shopping</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Referral Benefits -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">Special Welcome Bonus! 🎁</h2>
+                <p class="lead text-muted">Both you and your friend get amazing rewards</p>
+            </div>
+            
+            <div class="col-lg-8 mx-auto">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="reward-card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <h4 class="text-success mb-3">You Get</h4>
+                                <h1 class="stats-number text-success">৳50</h1>
+                                <h5 class="mb-3">Welcome Bonus</h5>
+                                <p class="text-muted">Instant discount on your first purchase</p>
+                                <ul class="list-unstyled text-start">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>No minimum purchase</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Valid for 30 days</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Use on any product</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="reward-card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h4 class="text-primary mb-3">Your Friend Gets</h4>
+                                <h1 class="stats-number text-primary">৳100</h1>
+                                <h5 class="mb-3">Shopping Credit</h5>
+                                <p class="text-muted">When you make your first purchase</p>
+                                <ul class="list-unstyled text-start">
+                                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>Instant credit</li>
+                                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>No restrictions</li>
+                                    <li><i class="fas fa-check text-primary me-2"></i>Use anywhere on site</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Claim -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">How to Claim Your Bonus</h2>
+                <p class="text-muted">Just follow these simple steps</p>
+            </div>
+            
+            <div class="col-lg-10 mx-auto">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center p-3">
+                            <div class="step-number">1</div>
+                            <h4 class="fw-bold">Sign Up</h4>
+                            <p class="text-muted">Create your free MegaMallify account in 30 seconds</p>
+                            <div class="mt-3">
+                                <i class="fas fa-user-circle fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center p-3">
+                            <div class="step-number">2</div>
+                            <h4 class="fw-bold">Shop</h4>
+                            <p class="text-muted">Browse thousands of products and add to cart</p>
+                            <div class="mt-3">
+                                <i class="fas fa-shopping-cart fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center p-3">
+                            <div class="step-number">3</div>
+                            <h4 class="fw-bold">Get Bonus</h4>
+                            <p class="text-muted">৳50 will be automatically applied at checkout</p>
+                            <div class="mt-3">
+                                <i class="fas fa-gift fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral Information -->
+        <div class="row mb-5">
+            <div class="col-lg-6 mx-auto">
+                <div class="card border-0 shadow">
+                    <div class="card-body text-center p-4">
+                        <h4 class="fw-bold mb-3">Referral Information</h4>
+                        <div id="referralInfo" class="mb-4">
+                            <div class="spinner-border text-primary mb-3"></div>
+                            <p>Loading referral information...</p>
+                        </div>
+                        <div id="referralStats" class="row text-center" style="display: none;">
+                            <div class="col-6">
+                                <h3 class="stats-number" id="totalReferrals">0</h3>
+                                <small class="text-muted">Total Referrals</small>
+                            </div>
+                            <div class="col-6">
+                                <h3 class="stats-number text-success" id="successfulReferrals">0</h3>
+                                <small class="text-muted">Successful</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="signupWithReferral()">
+                        <i class="fas fa-user-plus me-2"></i> Sign Up & Claim ৳50 Bonus
+                    </button>
+                    <button class="btn btn-outline-primary btn-lg" onclick="goToHomepage()">
+                        <i class="fas fa-shopping-cart me-2"></i> Browse Products First
+                    </button>
+                </div>
+                <p class="text-muted mt-3">Already have an account? <a href="auth.html" class="text-decoration-none">Login here</a></p>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h3 class="fw-bold">Why Shop with MegaMallify?</h3>
+            </div>
+            
+            <div class="col-lg-10 mx-auto">
+                <div class="row">
+                    <div class="col-md-3 col-6 mb-4 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-shipping-fast fa-2x text-primary mb-3"></i>
+                            <h6>Free Delivery</h6>
+                            <small class="text-muted">On orders over ৳499</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-4 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-shield-alt fa-2x text-success mb-3"></i>
+                            <h6>Secure Payment</h6>
+                            <small class="text-muted">100% safe & secure</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-4 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-undo-alt fa-2x text-warning mb-3"></i>
+                            <h6>Easy Returns</h6>
+                            <small class="text-muted">7-day return policy</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-4 text-center">
+                        <div class="p-3">
+                            <i class="fas fa-headset fa-2x text-info mb-3"></i>
+                            <h6>24/7 Support</h6>
+                            <small class="text-muted">Always here to help</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h5><i class="fas fa-store me-2"></i> MegaMallify</h5>
+                    <p class="text-light">Bangladesh's trusted online marketplace for all your shopping needs.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="auth.html" class="text-light text-decoration-none">Login</a></li>
+                        <li><a href="refer.html" class="text-light text-decoration-none">Refer & Earn</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6>Contact</h6>
+                    <ul class="list-unstyled text-light">
+                        <li><i class="fas fa-envelope me-2"></i> support@megamallify.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +880 1735-329300</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2025 MegaMallify. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let referralCode = null;
+        let referrerInfo = null;
+
+        // Get referral code from URL
+        function getReferralCodeFromURL() {
+            const path = window.location.pathname;
+            const parts = path.split('/');
+            const code = parts[parts.length - 1];
+            
+            // Check if it's a valid referral code (alphanumeric, 6 characters)
+            if (code && /^[a-zA-Z0-9]{6}$/.test(code)) {
+                return code;
+            }
+            return null;
+        }
+
+        // Load referral information
+        function loadReferralInfo() {
+            referralCode = getReferralCodeFromURL();
+            
+            if (!referralCode) {
+                document.getElementById('referralInfo').innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Invalid referral link. Please check the URL and try again.
+                    </div>
+                    <a href="index.html" class="btn btn-outline-primary mt-2">Go to Homepage</a>
+                `;
+                return;
+            }
+
+            // Find user with this referral code
+            db.collection('users')
+                .where('referralCode', '==', referralCode)
+                .get()
+                .then(snapshot => {
+                    if (snapshot.empty) {
+                        document.getElementById('referralInfo').innerHTML = `
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Invalid referral code. This link may be expired or incorrect.
+                            </div>
+                            <a href="index.html" class="btn btn-outline-primary mt-2">Browse Products</a>
+                        `;
+                        return;
+                    }
+
+                    snapshot.forEach(doc => {
+                        referrerInfo = doc.data();
+                        document.getElementById('referralInfo').innerHTML = `
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <strong>You've been invited by:</strong> ${referrerInfo.name || referrerInfo.displayName || 'A MegaMallify User'}
+                            </div>
+                            <div class="mb-3">
+                                <p class="mb-1"><strong>Referral Code:</strong> <code class="bg-light p-1 rounded">${referralCode}</code></p>
+                                <small class="text-muted">This code will be automatically applied when you sign up</small>
+                            </div>
+                        `;
+
+                        // Save referral info to localStorage for signup page
+                        localStorage.setItem('pendingReferral', JSON.stringify({
+                            code: referralCode,
+                            referrerId: doc.id,
+                            referrerName: referrerInfo.name || referrerInfo.displayName || 'A Friend'
+                        }));
+
+                        // Load referral stats
+                        loadReferralStats(doc.id);
+                    });
+                })
+                .catch(error => {
+                    console.error("Error loading referral info:", error);
+                    document.getElementById('referralInfo').innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Error loading referral information. Please try again.
+                        </div>
+                        <a href="index.html" class="btn btn-outline-primary mt-2">Continue to MegaMallify</a>
+                    `;
+                });
+        }
+
+        // Load referral statistics
+        function loadReferralStats(referrerId) {
+            db.collection('referrals')
+                .where('referrerId', '==', referrerId)
+                .get()
+                .then(snapshot => {
+                    const totalReferrals = snapshot.size;
+                    const successfulReferrals = snapshot.docs.filter(doc => 
+                        doc.data().status === 'completed' || doc.data().bonusCredited === true
+                    ).length;
+
+                    document.getElementById('referralStats').style.display = 'block';
+                    document.getElementById('totalReferrals').textContent = totalReferrals;
+                    document.getElementById('successfulReferrals').textContent = successfulReferrals;
+                })
+                .catch(error => {
+                    console.error("Error loading referral stats:", error);
+                });
+        }
+
+        function signupWithReferral() {
+            if (referralCode) {
+                // Redirect to signup page with referral code
+                window.location.href = `auth.html?referral=${referralCode}`;
+            } else {
+                window.location.href = 'auth.html';
+            }
+        }
+
+        function goToHomepage() {
+            // Save referral info even if user goes to homepage first
+            if (referralCode && referrerInfo) {
+                localStorage.setItem('pendingReferral', JSON.stringify({
+                    code: referralCode,
+                    referrerId: Object.keys(referrerInfo)[0],
+                    referrerName: referrerInfo.name || referrerInfo.displayName || 'A Friend'
+                }));
+            }
+            window.location.href = 'index.html';
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReferralInfo();
+        });
+    </script>
+</body>
+</html>

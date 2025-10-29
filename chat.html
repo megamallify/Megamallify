@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaMallify - Live Chat Support</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+            --chat-bg: #f0f2f5;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .chat-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .chat-header h1 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 2.2rem;
+        }
+        
+        .chat-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+        
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .chat-body {
+            display: flex;
+            height: 600px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #eaeaea;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .agent-info {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eaeaea;
+            background: white;
+        }
+        
+        .agent-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .agent-details h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .agent-details p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        .quick-questions {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .quick-questions h5 {
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1rem;
+        }
+        
+        .question-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .question-btn:hover {
+            border-color: var(--primary-color);
+            background: rgba(245, 114, 36, 0.05);
+        }
+        
+        .chat-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--chat-bg);
+        }
+        
+        .messages-container {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            border-radius: 18px;
+            position: relative;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .received {
+            align-self: flex-start;
+            background: white;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .sent {
+            align-self: flex-end;
+            background: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background: #e3f2fd;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .admin-message {
+            background: #fff3e0;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .message-sender {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .received .message-time {
+            text-align: left;
+        }
+        
+        .typing-indicator {
+            align-self: flex-start;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-left-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .typing-dots {
+            display: flex;
+        }
+        
+        .typing-dots span {
+            height: 8px;
+            width: 8px;
+            background: #999;
+            border-radius: 50%;
+            display: block;
+            margin: 0 2px;
+            animation: typing 1s infinite;
+        }
+        
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .chat-input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input {
+            flex-grow: 1;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 12px 20px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .chat-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(245, 114, 36, 0.1);
+        }
+        
+        .send-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .send-btn:hover {
+            background: #e0651e;
+            transform: scale(1.05);
+        }
+        
+        .send-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #666;
+        }
+        
+        .action-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .admin-panel.active {
+            right: 0;
+        }
+        
+        .admin-header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .admin-chats {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        
+        .chat-user {
+            padding: 15px;
+            border: 1px solid #eaeaea;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .chat-user.active {
+            border-color: var(--primary-color);
+            background: rgba(245, 114, 36, 0.05);
+        }
+        
+        .chat-user:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .user-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .last-message {
+            font-size: 0.9rem;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .unread-badge {
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+        }
+        
+        .admin-chat-area {
+            border-top: 1px solid #eaeaea;
+            padding: 15px;
+            display: none;
+        }
+        
+        .admin-chat-area.active {
+            display: block;
+        }
+        
+        .admin-messages {
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .admin-input-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .admin-input {
+            flex-grow: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 10px 15px;
+            outline: none;
+        }
+        
+        .admin-send-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        
+        .back-to-chats {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .chat-container {
+                margin: 20px 15px;
+                border-radius: 15px;
+            }
+            
+            .chat-body {
+                flex-direction: column;
+                height: auto;
+                min-height: 70vh;
+            }
+            
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eaeaea;
+            }
+            
+            .agent-info {
+                padding: 15px;
+            }
+            
+            .quick-questions {
+                padding: 15px;
+            }
+            
+            .messages-container {
+                min-height: 400px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+            
+            .admin-panel {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- User Chat Interface -->
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1><i class="fas fa-headset me-2"></i>লাইভ চ্যাট সাপোর্ট</h1>
+            <p>আমাদের বিশেষজ্ঞ টিম আপনার যেকোনো সমস্যার সমাধান করতে এখানে আছেন</p>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="statusText">অনলাইন - এখনই কথা বলুন</span>
+            </div>
+        </div>
+        
+        <div class="chat-body">
+            <div class="sidebar">
+                <div class="agent-info">
+                    <div class="agent-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="agent-details">
+                        <h4>MegaMallify Bot</h4>
+                        <p>AI Assistant</p>
+                        <small>২৪/৭ উপলব্ধ</small>
+                    </div>
+                </div>
+                
+                <div class="quick-questions">
+                    <h5><i class="fas fa-bolt me-2"></i>দ্রুত প্রশ্ন</h5>
+                    <button class="question-btn" data-question="অর্ডার ট্র্যাক কিভাবে করব?">
+                        <i class="fas fa-map-marker-alt me-2"></i>অর্ডার ট্র্যাক কিভাবে করব?
+                    </button>
+                    <button class="question-btn" data-question="প্রোডাক্ট রিটার্ন করতে চাই">
+                        <i class="fas fa-exchange-alt me-2"></i>প্রোডাক্ট রিটার্ন করতে চাই
+                    </button>
+                    <button class="question-btn" data-question="পেমেন্ট সমস্যা সমাধান">
+                        <i class="fas fa-credit-card me-2"></i>পেমেন্ট সমস্যা সমাধান
+                    </button>
+                    <button class="question-btn" data-question="ডেলিভারি সময় সম্পর্কে জানতে চাই">
+                        <i class="fas fa-shipping-fast me-2"></i>ডেলিভারি সময় সম্পর্কে জানতে চাই
+                    </button>
+                    <button class="question-btn" data-question="অ্যাকাউন্ট সম্পর্কে সমস্যা">
+                        <i class="fas fa-user-cog me-2"></i>অ্যাকাউন্ট সম্পর্কে সমস্যা
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chat-area">
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be loaded here -->
+                    <div class="message received bot-message">
+                        <div class="message-sender">MegaMallify Bot</div>
+                        <div>স্বাগতম! MegaMallify এ আপনাকে স্বাগতম। আমি আপনার AI Assistant, কিভাবে সাহায্য করতে পারি?</div>
+                        <div class="message-time" id="welcomeTime"></div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <div class="input-group">
+                        <input type="text" class="chat-input" id="messageInput" placeholder="আপনার মেসেজ লিখুন...">
+                        <button class="send-btn" id="sendButton">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn" id="adminPanelToggle">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button class="action-btn" id="clearChat">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h4><i class="fas fa-users-cog me-2"></i>Admin Panel</h4>
+            <p>User Chats Management</p>
+        </div>
+        
+        <div class="admin-chats" id="adminChats">
+            <!-- User chats will be listed here -->
+            <div class="text-center p-4">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-2">Loading chats...</p>
+            </div>
+        </div>
+        
+        <div class="admin-chat-area" id="adminChatArea">
+            <button class="back-to-chats" id="backToChats">
+                <i class="fas fa-arrow-left me-2"></i>Back to Chats
+            </button>
+            <h5 id="currentUserName">User Chat</h5>
+            <div class="admin-messages" id="adminMessages">
+                <!-- Admin view of chat messages -->
+            </div>
+            <div class="admin-input-group">
+                <input type="text" class="admin-input" id="adminMessageInput" placeholder="Type your reply...">
+                <button class="admin-send-btn" id="adminSendButton">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // Global variables
+        let currentUser = null;
+        let currentChatId = null;
+        let selectedUserId = null;
+        let chatUnsubscribe = null;
+        let adminChatsUnsubscribe = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeChat();
+            initializeAdminPanel();
+            
+            // Set welcome message time
+            document.getElementById('welcomeTime').textContent = getCurrentTime();
+            
+            // Check authentication state
+            auth.onAuthStateChanged((user) => {
+                currentUser = user;
+                if (user) {
+                    // User is logged in, load their chat
+                    loadUserChat(user.uid);
+                } else {
+                    // Create anonymous user for chat
+                    createAnonymousUser();
+                }
+            });
+        });
+
+        // Initialize user chat functionality
+        function initializeChat() {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageInput = document.getElementById('messageInput');
+            const sendButton = document.getElementById('sendButton');
+            const quickQuestionButtons = document.querySelectorAll('.question-btn');
+            const adminPanelToggle = document.getElementById('adminPanelToggle');
+            const clearChat = document.getElementById('clearChat');
+
+            // Send message function
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (message === '') return;
+                
+                if (!currentUser) {
+                    alert('Please wait, initializing chat...');
+                    return;
+                }
+                
+                // Add message to Firebase
+                addMessageToFirebase(message, 'user');
+                messageInput.value = '';
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                // Bot will auto-respond
+                setTimeout(() => {
+                    generateBotResponse(message);
+                }, 1000);
+            }
+
+            // Send message on button click
+            sendButton.addEventListener('click', sendMessage);
+            
+            // Send message on Enter key
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Quick question buttons
+            quickQuestionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    
+                    if (!currentUser) {
+                        alert('Please wait, initializing chat...');
+                        return;
+                    }
+                    
+                    // Add question as user message
+                    addMessageToFirebase(question, 'user');
+                    
+                    // Show typing indicator
+                    showTypingIndicator();
+                    
+                    // Bot will respond to quick question
+                    setTimeout(() => {
+                        respondToQuickQuestion(question);
+                    }, 1000);
+                });
+            });
+
+            // Admin panel toggle
+            adminPanelToggle.addEventListener('click', function() {
+                document.getElementById('adminPanel').classList.toggle('active');
+            });
+
+            // Clear chat
+            clearChat.addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear this chat?')) {
+                    clearChatHistory();
+                }
+            });
+        }
+
+        // Initialize admin panel functionality
+        function initializeAdminPanel() {
+            const backToChats = document.getElementById('backToChats');
+            const adminSendButton = document.getElementById('adminSendButton');
+            const adminMessageInput = document.getElementById('adminMessageInput');
+
+            // Back to chats list
+            backToChats.addEventListener('click', function() {
+                document.getElementById('adminChatArea').classList.remove('active');
+                selectedUserId = null;
+                
+                // Stop listening to previous chat
+                if (chatUnsubscribe) {
+                    chatUnsubscribe();
+                }
+            });
+
+            // Admin send message
+            adminSendButton.addEventListener('click', function() {
+                const message = adminMessageInput.value.trim();
+                if (message === '' || !selectedUserId) return;
+                
+                // Add admin message to Firebase
+                addMessageToFirebase(message, 'admin', selectedUserId);
+                adminMessageInput.value = '';
+            });
+
+            // Admin send on Enter
+            adminMessageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    adminSendButton.click();
+                }
+            });
+
+            // Load admin chats
+            loadAdminChats();
+        }
+
+        // Create anonymous user for chat
+        function createAnonymousUser() {
+            auth.signInAnonymously()
+                .then((userCredential) => {
+                    currentUser = userCredential.user;
+                    loadUserChat(currentUser.uid);
+                })
+                .catch((error) => {
+                    console.error("Anonymous auth error:", error);
+                    // Fallback: use a random ID
+                    currentUser = { uid: 'user_' + Date.now() };
+                    loadUserChat(currentUser.uid);
+                });
+        }
+
+        // Load user chat from Firebase
+        function loadUserChat(userId) {
+            currentChatId = userId;
+            
+            // Reference to user's chat
+            const chatRef = db.collection('chats').doc(userId);
+            
+            // Listen for real-time updates
+            chatUnsubscribe = chatRef.collection('messages')
+                .orderBy('timestamp', 'asc')
+                .onSnapshot((snapshot) => {
+                    const messagesContainer = document.getElementById('messagesContainer');
+                    messagesContainer.innerHTML = '';
+                    
+                    if (snapshot.empty) {
+                        // Add welcome message if no messages exist
+                        addWelcomeMessage();
+                        return;
+                    }
+                    
+                    snapshot.forEach((doc) => {
+                        const message = doc.data();
+                        displayMessage(message.text, message.sender, message.timestamp.toDate());
+                    });
+                    
+                    scrollToBottom();
+                }, (error) => {
+                    console.error("Chat load error:", error);
+                    addWelcomeMessage();
+                });
+        }
+
+        // Load admin chats list
+        function loadAdminChats() {
+            const adminChats = document.getElementById('adminChats');
+            
+            // Listen for all chats
+            adminChatsUnsubscribe = db.collection('chats')
+                .onSnapshot((snapshot) => {
+                    adminChats.innerHTML = '';
+                    
+                    if (snapshot.empty) {
+                        adminChats.innerHTML = '<div class="text-center p-4">No active chats</div>';
+                        return;
+                    }
+                    
+                    snapshot.forEach((doc) => {
+                        const userId = doc.id;
+                        const chatData = doc.data();
+                        
+                        // Get last message
+                        db.collection('chats').doc(userId).collection('messages')
+                            .orderBy('timestamp', 'desc')
+                            .limit(1)
+                            .get()
+                            .then((messageSnapshot) => {
+                                if (!messageSnapshot.empty) {
+                                    const lastMessage = messageSnapshot.docs[0].data();
+                                    const unreadCount = countUnreadMessages(userId);
+                                    
+                                    const chatUser = document.createElement('div');
+                                    chatUser.className = 'chat-user';
+                                    chatUser.innerHTML = `
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-grow-1">
+                                                <div class="user-name">User: ${userId.substring(0, 8)}...</div>
+                                                <div class="last-message">${lastMessage.text}</div>
+                                            </div>
+                                            ${unreadCount > 0 ? `<div class="unread-badge">${unreadCount}</div>` : ''}
+                                        </div>
+                                    `;
+                                    
+                                    chatUser.addEventListener('click', () => {
+                                        selectUserChat(userId);
+                                    });
+                                    
+                                    adminChats.appendChild(chatUser);
+                                }
+                            });
+                    });
+                });
+        }
+
+        // Count unread messages for a user
+        function countUnreadMessages(userId) {
+            // This would typically query Firebase for unread messages
+            // For demo, returning random count
+            return Math.floor(Math.random() * 3);
+        }
+
+        // Select user chat in admin panel
+        function selectUserChat(userId) {
+            selectedUserId = userId;
+            
+            // Update UI
+            document.getElementById('adminChatArea').classList.add('active');
+            document.getElementById('currentUserName').textContent = `User: ${userId.substring(0, 8)}...`;
+            
+            // Load chat messages
+            const adminMessages = document.getElementById('adminMessages');
+            adminMessages.innerHTML = '<div class="text-center p-3"><div class="spinner-border spinner-border-sm"></div> Loading...</div>';
+            
+            db.collection('chats').doc(userId).collection('messages')
+                .orderBy('timestamp', 'asc')
+                .get()
+                .then((snapshot) => {
+                    adminMessages.innerHTML = '';
+                    
+                    if (snapshot.empty) {
+                        adminMessages.innerHTML = '<div class="text-center p-3">No messages</div>';
+                        return;
+                    }
+                    
+                    snapshot.forEach((doc) => {
+                        const message = doc.data();
+                        const messageDiv = document.createElement('div');
+                        messageDiv.className = `message ${message.sender === 'admin' ? 'sent' : 'received'} ${message.sender === 'bot' ? 'bot-message' : ''}`;
+                        
+                        if (message.sender === 'bot') {
+                            messageDiv.innerHTML = `
+                                <div class="message-sender">MegaMallify Bot</div>
+                                <div>${message.text}</div>
+                                <div class="message-time">${formatTime(message.timestamp.toDate())}</div>
+                            `;
+                        } else if (message.sender === 'admin') {
+                            messageDiv.innerHTML = `
+                                <div class="message-sender">Admin</div>
+                                <div>${message.text}</div>
+                                <div class="message-time">${formatTime(message.timestamp.toDate())}</div>
+                            `;
+                        } else {
+                            messageDiv.innerHTML = `
+                                <div class="message-sender">User</div>
+                                <div>${message.text}</div>
+                                <div class="message-time">${formatTime(message.timestamp.toDate())}</div>
+                            `;
+                        }
+                        
+                        adminMessages.appendChild(messageDiv);
+                    });
+                    
+                    adminMessages.scrollTop = adminMessages.scrollHeight;
+                });
+        }
+
+        // Add message to Firebase
+        function addMessageToFirebase(message, sender, targetUserId = null) {
+            const userId = targetUserId || currentUser.uid;
+            const timestamp = new Date();
+            
+            db.collection('chats').doc(userId).collection('messages').add({
+                text: message,
+                sender: sender,
+                timestamp: timestamp
+            }).catch((error) => {
+                console.error("Error adding message:", error);
+            });
+        }
+
+        // Display message in chat
+        function displayMessage(text, sender, timestamp) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageDiv.className = 'message sent';
+                messageDiv.innerHTML = `
+                    <div>${text}</div>
+                    <div class="message-time">${formatTime(timestamp)}</div>
+                `;
+            } else if (sender === 'bot') {
+                messageDiv.className = 'message received bot-message';
+                messageDiv.innerHTML = `
+                    <div class="message-sender">MegaMallify Bot</div>
+                    <div>${text}</div>
+                    <div class="message-time">${formatTime(timestamp)}</div>
+                `;
+            } else if (sender === 'admin') {
+                messageDiv.className = 'message received admin-message';
+                messageDiv.innerHTML = `
+                    <div class="message-sender">Admin</div>
+                    <div>${text}</div>
+                    <div class="message-time">${formatTime(timestamp)}</div>
+                `;
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // Show typing indicator
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            scrollToBottom();
+        }
+
+        // Hide typing indicator
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Generate bot response
+        function generateBotResponse(userMessage) {
+            hideTypingIndicator();
+            
+            // Simple keyword-based responses
+            let response = "আপনার সমস্যাটি বুঝতে পেরেছি। আমাদের সাপোর্ট টিম শীঘ্রই আপনার সাথে যোগাযোগ করবে।";
+            
+            if (userMessage.includes('অর্ডার') || userMessage.includes('ট্র্যাক')) {
+                response = "অর্ডার ট্র্যাক করতে আপনার অ্যাকাউন্টে লগইন করে 'আমার অর্ডার' সেকশনে যান। অথবা অর্ডার নম্বর দিলে আমি চেক করতে পারি।";
+            } else if (userMessage.includes('রিটার্ন') || userMessage.includes('এক্সচেঞ্জ')) {
+                response = "প্রোডাক্ট রিটার্ন বা এক্সচেঞ্জ করতে প্রোডাক্ট ডেলিভারির ৭ দিনের মধ্যে রিটার্ন রিকোয়েস্ট করতে হবে। বিস্তারিত জানতে 'রিটার্ন পলিসি' দেখুন।";
+            } else if (userMessage.includes('পেমেন্ট') || userMessage.includes('টাকা')) {
+                response = "পেমেন্ট সমস্যা সমাধানের জন্য আপনার পেমেন্ট মেথড, ট্রানজেকশন আইডি এবং সমস্যার বিস্তারিত বলুন।";
+            } else if (userMessage.includes('ডেলিভারি') || userMessage.includes('কতদিন')) {
+                response = "ডেলিভারি সময় আপনার লোকেশন উপর নির্ভর করে: ঢাকায় ১-২ দিন, বিভাগীয় শহরে ২-৪ দিন, এবং গ্রামে ৩-৭ দিন।";
+            } else if (userMessage.includes('অ্যাকাউন্ট') || userMessage.includes('লগইন')) {
+                response = "অ্যাকাউন্ট সমস্যা সমাধানের জন্য আপনার ইউজারনেম/ইমেইল এবং সমস্যার বিস্তারিত বলুন। পাসওয়ার্ড রিসেট করতে 'পাসওয়ার্ড ভুলে গেছেন' অপশন ব্যবহার করুন।";
+            }
+            
+            // Add bot response to Firebase
+            addMessageToFirebase(response, 'bot');
+        }
+
+        // Respond to quick question
+        function respondToQuickQuestion(question) {
+            hideTypingIndicator();
+            
+            let response = "আপনার প্রশ্নের জন্য ধন্যবাদ। আমাদের সাপোর্ট টিম শীঘ্রই বিস্তারিত উত্তর দিবে।";
+            
+            if (question.includes('অর্ডার ট্র্যাক')) {
+                response = "অর্ডার ট্র্যাক করতে: ১. আপনার অ্যাকাউন্টে লগইন করুন ২. 'আমার অর্ডার' এ যান ৩. অর্ডার সিলেক্ট করুন ৪. ট্র্যাকিং স্ট্যাটাস দেখুন। অথবা অর্ডার নম্বর দিলে আমি চেক করতে পারি।";
+            } else if (question.includes('প্রোডাক্ট রিটার্ন')) {
+                response = "প্রোডাক্ট রিটার্ন করতে: ১. প্রোডাক্ট ডেলিভারির ৭ দিনের মধ্যে ২. অ্যাকাউন্টে 'আমার অর্ডার' এ যান ৩. রিটার্ন রিকোয়েস্ট করুন ৪. কারণ সিলেক্ট করুন। আমাদের টিম ২৪ ঘন্টার মধ্যে কন্টাক্ট করবে।";
+            } else if (question.includes('পেমেন্ট সমস্যা')) {
+                response = "পেমেন্ট সমস্যা হলে: ১. ট্রানজেকশন আইডি চেক করুন ২. ব্যাংক/মোবাইল ওয়ালেট স্টেটমেন্ট চেক করুন ৩. সমস্যার স্ক্রিনশট নিন ৪. আমাদেরকে বিস্তারিত জানান। আমরা ১-২ ঘন্টার মধ্যে সলভ করব।";
+            } else if (question.includes('ডেলিভারি সময়')) {
+                response = "ডেলিভারি সময়সূচী: ঢাকা - ১-২ কার্যদিবস, বিভাগীয় শহর - ২-৪ কার্যদিবস, জেলা - ৩-৫ কার্যদিবস, গ্রাম - ৪-৭ কার্যদিবস। এক্সপ্রেস ডেলিভারি অতিরিক্ত চার্জে উপলব্ধ।";
+            } else if (question.includes('অ্যাকাউন্ট সমস্যা')) {
+                response = "অ্যাকাউন্ট সমস্যা সমাধান: ১. পাসওয়ার্ড ভুলে গেলে 'পাসওয়ার্ড রিসেট' ব্যবহার করুন ২. ইমেইল ভেরিফিকেশন না হলে রিসেন্ড করুন ৩. অন্য সমস্যা হলে আমাদেরকে বিস্তারিত জানান।";
+            }
+            
+            // Add bot response to Firebase
+            addMessageToFirebase(response, 'bot');
+        }
+
+        // Add welcome message
+        function addWelcomeMessage() {
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.innerHTML = `
+                <div class="message received bot-message">
+                    <div class="message-sender">MegaMallify Bot</div>
+                    <div>স্বাগতম! MegaMallify এ আপনাকে স্বাগতম। আমি আপনার AI Assistant, কিভাবে সাহায্য করতে পারি?</div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+            `;
+        }
+
+        // Clear chat history
+        function clearChatHistory() {
+            if (!currentUser) return;
+            
+            // In a real app, you might want to archive instead of delete
+            db.collection('chats').doc(currentUser.uid).collection('messages')
+                .get()
+                .then((snapshot) => {
+                    const batch = db.batch();
+                    snapshot.forEach((doc) => {
+                        batch.delete(doc.ref);
+                    });
+                    return batch.commit();
+                })
+                .then(() => {
+                    addWelcomeMessage();
+                })
+                .catch((error) => {
+                    console.error("Error clearing chat:", error);
+                });
+        }
+
+        // Utility functions
+        function getCurrentTime() {
+            return new Date().toLocaleTimeString('bn-BD', { 
+                hour: 'numeric', 
+                minute: '2-digit',
+                hour12: true 
+            });
+        }
+
+        function formatTime(date) {
+            return date.toLocaleTimeString('bn-BD', { 
+                hour: 'numeric', 
+                minute: '2-digit',
+                hour12: true 
+            });
+        }
+
+        function scrollToBottom() {
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+    </script>
+</body>
+</html>

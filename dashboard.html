@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - MegaMallify</title>  
+    <meta name="description" content="Manage your products and track sales performance on MegaMallify Seller Dashboard">
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), #ff8c42);
+            color: white;
+        }
+        
+        .stat-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .stat-change {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            height: 300px;
+        }
+        
+        .performance-metric {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .performance-metric:last-child {
+            border-bottom: none;
+        }
+        
+        .metric-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .metric-change {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+        }
+        
+        .metric-change.positive {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .metric-change.negative {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .top-product {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .top-product:last-child {
+            border-bottom: none;
+        }
+        
+        .product-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1rem;
+        }
+        
+        /* Mobile Navigation */
+        .mobile-nav-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+        }
+        
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #6c757d;
+            font-size: 0.7rem;
+            padding: 5px 8px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 80px;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary-color);
+            background: rgba(245, 114, 36, 0.1);
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        /* Mobile Header */
+        .mobile-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            padding: 10px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .mobile-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .mobile-logo {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Loading States */
+        .skeleton-loader {
+            animation: skeleton-loading 1s linear infinite alternate;
+            border-radius: 4px;
+        }
+        
+        @keyframes skeleton-loading {
+            0% { background-color: hsl(200, 20%, 80%); }
+            100% { background-color: hsl(200, 20%, 95%); }
+        }
+        
+        .skeleton-stat {
+            height: 80px;
+            margin-bottom: 1rem;
+        }
+        
+        .skeleton-chart {
+            height: 300px;
+            margin-bottom: 1rem;
+        }
+
+        /* Error States */
+        .error-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #6c757d;
+        }
+        
+        .error-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #dc3545;
+        }
+        
+        /* Debug Info */
+        .debug-info {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            z-index: 9999;
+            display: none;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none !important;
+            }
+            
+            .mobile-nav-container {
+                display: block;
+            }
+            
+            .mobile-header {
+                display: block;
+            }
+            
+            .container.my-4 {
+                margin-bottom: 80px !important;
+                margin-top: 80px !important;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .chart-container {
+                padding: 1rem;
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .dashboard-card .card-body {
+                padding: 1rem;
+            }
+            
+            .chart-container {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Debug Info Panel -->
+    <div class="debug-info" id="debugInfo">
+        <div><strong>Debug Info</strong></div>
+        <div id="debugContent">Loading...</div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom desktop-nav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="inbox.html"><i class="fas fa-inbox"></i> Inbox</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="upload.html"><i class="fas fa-upload"></i> Upload</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="me-3"><a href="auth.html" class="btn btn-outline-primary"><i class="fas fa-user"></i> Login</a></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="mobile-header-content">
+            <a href="index.html" class="mobile-logo text-decoration-none">
+                <i class="fas fa-store"></i> MegaMallify
+            </a>
+            <div class="mobile-actions">
+                <a href="auth.html" class="mobile-action-btn text-decoration-none">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-container">
+        <div class="mobile-nav">
+            <a href="index.html" class="mobile-nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="inbox.html" class="mobile-nav-item">
+                <i class="fas fa-inbox"></i>
+                <span>Inbox</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="order.html" class="mobile-nav-item">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Orders</span>
+            </a>
+            <a href="dashboard.html" class="mobile-nav-item active">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="upload.html" class="mobile-nav-item">
+                <i class="fas fa-upload"></i>
+                <span>Upload</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <!-- Dashboard Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="mb-1">Seller Dashboard</h2>
+                        <p class="text-muted mb-0" id="dashboardSubtitle">Track your sales performance and manage your business</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <select class="form-select" id="timeRange">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30" selected>Last 30 Days</option>
+                            <option value="90">Last 90 Days</option>
+                            <option value="365">Last Year</option>
+                        </select>
+                        <button class="btn btn-outline-primary" id="refreshDashboard">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-outline-secondary" id="debugToggle">
+                            <i class="fas fa-bug"></i> Debug
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error State (Initially Hidden) -->
+        <div class="row mb-4 d-none" id="errorState">
+            <div class="col-12">
+                <div class="error-state">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>Unable to Load Dashboard</h4>
+                    <p id="errorMessage">There was an error loading your dashboard data.</p>
+                    <div class="mt-3">
+                        <button class="btn btn-primary me-2" id="retryButton">
+                            <i class="fas fa-redo"></i> Try Again
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="window.location.href='index.html'">
+                            <i class="fas fa-home"></i> Go to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="row mb-4" id="statsOverview">
+            <div class="col-md-3 mb-3">
+                <div class="skeleton-loader skeleton-stat"></div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="skeleton-loader skeleton-stat"></div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="skeleton-loader skeleton-stat"></div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="skeleton-loader skeleton-stat"></div>
+            </div>
+        </div>
+
+        <!-- Charts and Analytics -->
+        <div class="row mb-4">
+            <div class="col-md-8 mb-4">
+                <div class="chart-container">
+                    <h5 class="mb-3">Sales Performance</h5>
+                    <div class="skeleton-loader skeleton-chart"></div>
+                    <canvas id="salesChart" style="display: none;"></canvas>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card dashboard-card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Performance Metrics</h5>
+                    </div>
+                    <div class="card-body p-0" id="performanceMetrics">
+                        <div class="performance-metric">
+                            <div class="skeleton-loader" style="height: 20px; width: 60%;"></div>
+                            <div class="skeleton-loader" style="height: 20px; width: 30%;"></div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="skeleton-loader" style="height: 20px; width: 60%;"></div>
+                            <div class="skeleton-loader" style="height: 20px; width: 30%;"></div>
+                        </div>
+                        <div class="performance-metric">
+                            <div class="skeleton-loader" style="height: 20px; width: 60%;"></div>
+                            <div class="skeleton-loader" style="height: 20px; width: 30%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Top Performing Products</h5>
+                        <a href="upload.html" class="btn btn-sm btn-primary">
+                            <i class="fas fa-plus"></i> Add Product
+                        </a>
+                    </div>
+                    <div class="card-body p-0" id="topProducts">
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-primary"></div>
+                            <p class="mt-3">Loading top products...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Debug logging function
+        function debugLog(message, data = null) {
+            console.log(`[Dashboard Debug] ${message}`, data || '');
+            const debugContent = document.getElementById('debugContent');
+            if (debugContent) {
+                debugContent.innerHTML += `<div>${new Date().toLocaleTimeString()}: ${message}</div>`;
+            }
+        }
+
+        // Initialize Firebase with error handling
+        let firebaseInitialized = false;
+        try {
+            // Check if Firebase is already initialized
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+                debugLog('Firebase initialized successfully');
+            } else {
+                firebase.app(); // if already initialized, use that one
+                debugLog('Firebase already initialized');
+            }
+            firebaseInitialized = true;
+        } catch (error) {
+            debugLog('Firebase initialization failed:', error);
+            showError('Firebase initialization failed. Please check your configuration.');
+        }
+
+        const db = firebaseInitialized ? firebase.firestore() : null;
+        const auth = firebaseInitialized ? firebase.auth() : null;
+
+        // Global Variables
+        let currentUser = null;
+        let salesChart = null;
+        let dashboardData = {
+            totalRevenue: 0,
+            totalOrders: 0,
+            productViews: 0,
+            conversionRate: 0,
+            salesData: [],
+            topProducts: []
+        };
+
+        // Initialize Dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            debugLog('Dashboard page loaded');
+            
+            // Setup event listeners first
+            setupEventListeners();
+            
+            // Then check authentication
+            if (firebaseInitialized) {
+                checkAuthentication();
+            } else {
+                showError('Firebase not initialized. Please refresh the page.');
+            }
+        });
+
+        // Check if user is authenticated and is a seller
+        function checkAuthentication() {
+            debugLog('Checking authentication...');
+            
+            if (!auth) {
+                showError('Authentication service not available');
+                return;
+            }
+
+            auth.onAuthStateChanged((user) => {
+                debugLog('Auth state changed:', user ? `User ${user.uid}` : 'No user');
+                
+                if (user) {
+                    currentUser = user;
+                    checkSellerStatus(user.uid);
+                } else {
+                    // Redirect to login if not authenticated
+                    debugLog('User not authenticated, redirecting to login');
+                    window.location.href = 'auth.html?redirect=dashboard';
+                }
+            }, (error) => {
+                debugLog('Auth state change error:', error);
+                showError('Authentication error: ' + error.message);
+            });
+        }
+
+        // Check if user has seller role
+        function checkSellerStatus(userId) {
+            debugLog('Checking seller status for user:', userId);
+            
+            if (!db) {
+                showError('Database service not available');
+                return;
+            }
+
+            db.collection('users').doc(userId).get().then((doc) => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    debugLog('User data retrieved:', userData);
+                    
+                    if (userData.role === 'seller') {
+                        debugLog('User is a seller, loading dashboard data');
+                        loadDashboardData();
+                    } else {
+                        debugLog('User is not a seller, redirecting to home');
+                        showError('Seller dashboard is only available for sellers. Redirecting to home page...', 'warning');
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 3000);
+                    }
+                } else {
+                    debugLog('User document does not exist');
+                    showError('User profile not found. Please complete your profile setup.');
+                }
+            }).catch((error) => {
+                debugLog('Error checking seller status:', error);
+                showError('Error loading user data: ' + error.message);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            debugLog('Setting up event listeners');
+            
+            const timeRange = document.getElementById('timeRange');
+            const refreshBtn = document.getElementById('refreshDashboard');
+            const retryBtn = document.getElementById('retryButton');
+            const debugToggle = document.getElementById('debugToggle');
+
+            if (timeRange) {
+                timeRange.addEventListener('change', loadDashboardData);
+            }
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', loadDashboardData);
+            }
+            if (retryBtn) {
+                retryBtn.addEventListener('click', loadDashboardData);
+            }
+            if (debugToggle) {
+                debugToggle.addEventListener('click', toggleDebugPanel);
+            }
+        }
+
+        // Toggle debug panel
+        function toggleDebugPanel() {
+            const debugInfo = document.getElementById('debugInfo');
+            if (debugInfo.style.display === 'none' || !debugInfo.style.display) {
+                debugInfo.style.display = 'block';
+            } else {
+                debugInfo.style.display = 'none';
+            }
+        }
+
+        // Load dashboard data from Firebase
+        function loadDashboardData() {
+            if (!currentUser) {
+                debugLog('No current user, cannot load dashboard data');
+                return;
+            }
+
+            const timeRange = document.getElementById('timeRange').value;
+            const days = parseInt(timeRange);
+            
+            debugLog(`Loading dashboard data for ${days} days`);
+            
+            // Hide error state and show loading
+            hideError();
+            showLoadingStates();
+            
+            // Calculate date range
+            const endDate = new Date();
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - days);
+            
+            // Fetch all data in parallel
+            Promise.all([
+                fetchOrdersData(currentUser.uid, startDate, endDate),
+                fetchProductsData(currentUser.uid),
+                fetchAnalyticsData(currentUser.uid, startDate, endDate)
+            ]).then(([ordersData, productsData, analyticsData]) => {
+                debugLog('All data fetched successfully', {
+                    orders: ordersData.length,
+                    products: productsData.length,
+                    analytics: analyticsData.length
+                });
+                
+                processDashboardData(ordersData, productsData, analyticsData, days);
+                updateDashboardUI();
+            }).catch((error) => {
+                debugLog('Error loading dashboard data:', error);
+                showError('Error loading dashboard data: ' + error.message);
+            });
+        }
+
+        // Fetch orders data from Firebase
+        function fetchOrdersData(sellerId, startDate, endDate) {
+            debugLog('Fetching orders data...');
+            
+            return db.collection('orders')
+                .where('sellerId', '==', sellerId)
+                .where('orderDate', '>=', startDate)
+                .where('orderDate', '<=', endDate)
+                .get()
+                .then((snapshot) => {
+                    const orders = [];
+                    snapshot.forEach((doc) => {
+                        orders.push({ id: doc.id, ...doc.data() });
+                    });
+                    debugLog(`Fetched ${orders.length} orders`);
+                    return orders;
+                })
+                .catch((error) => {
+                    debugLog('Error fetching orders:', error);
+                    throw error;
+                });
+        }
+
+        // Fetch products data from Firebase
+        function fetchProductsData(sellerId) {
+            debugLog('Fetching products data...');
+            
+            return db.collection('products')
+                .where('sellerId', '==', sellerId)
+                .get()
+                .then((snapshot) => {
+                    const products = [];
+                    snapshot.forEach((doc) => {
+                        products.push({ id: doc.id, ...doc.data() });
+                    });
+                    debugLog(`Fetched ${products.length} products`);
+                    return products;
+                })
+                .catch((error) => {
+                    debugLog('Error fetching products:', error);
+                    throw error;
+                });
+        }
+
+        // Fetch analytics data from Firebase
+        function fetchAnalyticsData(sellerId, startDate, endDate) {
+            debugLog('Fetching analytics data...');
+            
+            return db.collection('productImpressions')
+                .where('sellerId', '==', sellerId)
+                .where('timestamp', '>=', startDate)
+                .where('timestamp', '<=', endDate)
+                .get()
+                .then((snapshot) => {
+                    const impressions = [];
+                    snapshot.forEach((doc) => {
+                        impressions.push(doc.data());
+                    });
+                    debugLog(`Fetched ${impressions.length} analytics records`);
+                    return impressions;
+                })
+                .catch((error) => {
+                    debugLog('Error fetching analytics:', error);
+                    // Return empty array for analytics as it might not be critical
+                    return [];
+                });
+        }
+
+        // Process dashboard data
+        function processDashboardData(orders, products, impressions, days) {
+            debugLog('Processing dashboard data...');
+            
+            // Reset dashboard data
+            dashboardData = {
+                totalRevenue: 0,
+                totalOrders: 0,
+                productViews: 0,
+                conversionRate: 0,
+                salesData: new Array(days).fill(0),
+                topProducts: []
+            };
+
+            // Process orders
+            orders.forEach((order) => {
+                if (order.status === 'completed') {
+                    dashboardData.totalRevenue += order.totalAmount || 0;
+                }
+                dashboardData.totalOrders++;
+
+                // Group sales by day for chart
+                if (order.orderDate) {
+                    const orderDate = order.orderDate.toDate ? order.orderDate.toDate() : new Date(order.orderDate);
+                    const orderDay = Math.floor((orderDate - startDate) / (1000 * 60 * 60 * 24));
+                    if (orderDay >= 0 && orderDay < days) {
+                        dashboardData.salesData[orderDay] += order.totalAmount || 0;
+                    }
+                }
+            });
+
+            // Process product views
+            dashboardData.productViews = impressions.length;
+
+            // Calculate conversion rate
+            if (dashboardData.productViews > 0) {
+                dashboardData.conversionRate = (dashboardData.totalOrders / dashboardData.productViews * 100).toFixed(1);
+            }
+
+            // Process top products
+            const productSales = {};
+            orders.forEach((order) => {
+                if (order.items && Array.isArray(order.items)) {
+                    order.items.forEach((item) => {
+                        if (!productSales[item.id]) {
+                            productSales[item.id] = {
+                                product: products.find(p => p.id === item.id),
+                                quantity: 0,
+                                revenue: 0
+                            };
+                        }
+                        productSales[item.id].quantity += item.quantity || 0;
+                        productSales[item.id].revenue += (item.price || 0) * (item.quantity || 0);
+                    });
+                }
+            });
+
+            // Convert to array and sort by revenue
+            dashboardData.topProducts = Object.values(productSales)
+                .filter(item => item.product) // Only include products that exist
+                .sort((a, b) => b.revenue - a.revenue)
+                .slice(0, 5);
+
+            debugLog('Dashboard data processed', dashboardData);
+        }
+
+        // Update dashboard UI with processed data
+        function updateDashboardUI() {
+            debugLog('Updating dashboard UI');
+            
+            // Update stats overview
+            document.getElementById('statsOverview').innerHTML = `
+                <div class="col-md-3 mb-3">
+                    <div class="card dashboard-card stat-card">
+                        <div class="card-body text-center">
+                            <div class="stat-number">৳${dashboardData.totalRevenue.toLocaleString()}</div>
+                            <div class="stat-label">Total Revenue</div>
+                            <div class="stat-change">
+                                <i class="fas fa-arrow-up"></i> 12.5% from last period
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card dashboard-card stat-card">
+                        <div class="card-body text-center">
+                            <div class="stat-number">${dashboardData.totalOrders}</div>
+                            <div class="stat-label">Total Orders</div>
+                            <div class="stat-change">
+                                <i class="fas fa-arrow-up"></i> 8.3% from last period
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card dashboard-card stat-card">
+                        <div class="card-body text-center">
+                            <div class="stat-number">${dashboardData.productViews.toLocaleString()}</div>
+                            <div class="stat-label">Product Views</div>
+                            <div class="stat-change">
+                                <i class="fas fa-arrow-up"></i> 15.2% from last period
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card dashboard-card stat-card">
+                        <div class="card-body text-center">
+                            <div class="stat-number">${dashboardData.conversionRate}%</div>
+                            <div class="stat-label">Conversion Rate</div>
+                            <div class="stat-change">
+                                <i class="fas fa-arrow-up"></i> 1.1% from last period
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Update performance metrics
+            document.getElementById('performanceMetrics').innerHTML = `
+                <div class="performance-metric">
+                    <span>Average Order Value</span>
+                    <div>
+                        <span class="metric-value">৳${(dashboardData.totalRevenue / Math.max(dashboardData.totalOrders, 1)).toFixed(2)}</span>
+                        <span class="metric-change positive">+5.2%</span>
+                    </div>
+                </div>
+                <div class="performance-metric">
+                    <span>Customer Satisfaction</span>
+                    <div>
+                        <span class="metric-value">4.8/5</span>
+                        <span class="metric-change positive">+0.3</span>
+                    </div>
+                </div>
+                <div class="performance-metric">
+                    <span>Return Rate</span>
+                    <div>
+                        <span class="metric-value">2.1%</span>
+                        <span class="metric-change negative">-0.5%</span>
+                    </div>
+                </div>
+            `;
+
+            // Update sales chart
+            updateSalesChart();
+
+            // Update top products
+            updateTopProducts();
+
+            // Hide loading states and show actual content
+            document.querySelectorAll('.skeleton-loader').forEach(el => el.style.display = 'none');
+            const salesChartCanvas = document.getElementById('salesChart');
+            if (salesChartCanvas) {
+                salesChartCanvas.style.display = 'block';
+            }
+
+            debugLog('Dashboard UI updated successfully');
+        }
+
+        // Update sales chart with Chart.js
+        function updateSalesChart() {
+            debugLog('Updating sales chart');
+            
+            const ctx = document.getElementById('salesChart');
+            if (!ctx) {
+                debugLog('Sales chart canvas not found');
+                return;
+            }
+            
+            if (salesChart) {
+                salesChart.destroy();
+            }
+
+            const days = parseInt(document.getElementById('timeRange').value);
+            const labels = Array.from({length: days}, (_, i) => {
+                const date = new Date();
+                date.setDate(date.getDate() - (days - i - 1));
+                return date.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+            });
+
+            try {
+                salesChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Daily Sales',
+                            data: dashboardData.salesData,
+                            borderColor: '#f57224',
+                            backgroundColor: 'rgba(245, 114, 36, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return `Sales: ৳${context.parsed.y.toLocaleString()}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '৳' + value.toLocaleString();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                debugLog('Sales chart updated successfully');
+            } catch (error) {
+                debugLog('Error updating sales chart:', error);
+            }
+        }
+
+        // Update top products list
+        function updateTopProducts() {
+            debugLog('Updating top products list');
+            
+            const topProductsContainer = document.getElementById('topProducts');
+            if (!topProductsContainer) {
+                debugLog('Top products container not found');
+                return;
+            }
+            
+            if (dashboardData.topProducts.length === 0) {
+                topProductsContainer.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                        <p>No sales data available yet</p>
+                        <a href="upload.html" class="btn btn-primary mt-2">Add Your First Product</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            dashboardData.topProducts.forEach((item, index) => {
+                const product = item.product;
+                if (product) {
+                    html += `
+                        <div class="top-product">
+                            <img src="${product.imageUrl || 'https://via.placeholder.com/50'}" 
+                                 class="product-image" 
+                                 alt="${product.name}"
+                                 onerror="this.src='https://via.placeholder.com/50'">
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">${product.name}</div>
+                                <div class="text-muted small">${item.quantity} sold • ৳${item.revenue.toLocaleString()} revenue</div>
+                            </div>
+                            <div class="text-primary fw-bold">#${index + 1}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            topProductsContainer.innerHTML = html;
+            debugLog('Top products list updated');
+        }
+
+        // Show loading states
+        function showLoadingStates() {
+            debugLog('Showing loading states');
+            
+            document.getElementById('statsOverview').innerHTML = `
+                <div class="col-md-3 mb-3">
+                    <div class="skeleton-loader skeleton-stat"></div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="skeleton-loader skeleton-stat"></div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="skeleton-loader skeleton-stat"></div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="skeleton-loader skeleton-stat"></div>
+                </div>
+            `;
+
+            document.getElementById('performanceMetrics').innerHTML = `
+                <div class="performance-metric">
+                    <div class="skeleton-loader" style="height: 20px; width: 60%;"></div>
+                    <div class="skeleton-loader" style="height: 20px; width: 30%;"></div>
+                </div>
+                <div class="performance-metric">
+                    <div class="skeleton-loader" style="height: 20px; width: 60%;"></div>
+                    <div class="skeleton-loader" style="height: 20px; width: 30%;"></div>
+                </div>
+                <div class="performance-metric">
+                    <div class="skeleton-loader" style="height: 20px; width: 60%;"></div>
+                    <div class="skeleton-loader" style="height: 20px; width: 30%;"></div>
+                </div>
+            `;
+
+            document.getElementById('topProducts').innerHTML = `
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary"></div>
+                    <p class="mt-3">Loading top products...</p>
+                </div>
+            `;
+        }
+
+        // Show error state
+        function showError(message, type = 'danger') {
+            debugLog('Showing error:', message);
+            
+            const errorState = document.getElementById('errorState');
+            const errorMessage = document.getElementById('errorMessage');
+            const mainContent = document.querySelector('.container.my-4');
+            
+            if (errorState && errorMessage) {
+                errorMessage.textContent = message;
+                errorState.classList.remove('d-none');
+                
+                // Hide loading states
+                document.querySelectorAll('.skeleton-loader').forEach(el => el.style.display = 'none');
+                
+                // Change color based on error type
+                if (type === 'warning') {
+                    errorState.querySelector('.error-state i').style.color = '#ffc107';
+                }
+            }
+        }
+
+        // Hide error state
+        function hideError() {
+            const errorState = document.getElementById('errorState');
+            if (errorState) {
+                errorState.classList.add('d-none');
+            }
+        }
+
+        // Utility function to show toast messages
+        function showToast(message, type = 'success') {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `position-fixed top-0 start-50 translate-middle-x mt-3 p-3 rounded text-white ${type === 'success' ? 'bg-success' : type === 'warning' ? 'bg-warning' : 'bg-danger'}`;
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-exclamation-circle'} me-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Global error handler
+        window.addEventListener('error', function(event) {
+            debugLog('Global error caught:', event.error);
+            showError('An unexpected error occurred. Please check the console for details.');
+        });
+
+        // Unhandled promise rejection handler
+        window.addEventListener('unhandledrejection', function(event) {
+            debugLog('Unhandled promise rejection:', event.reason);
+            showError('A network error occurred. Please check your connection and try again.');
+        });
+    </script>
+</body>
+</html>

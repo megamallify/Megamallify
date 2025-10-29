@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Megamallify | Bangladesh's Trusted Online Marketplace</title>
+    <meta name="description" content="Learn about Megamallify's inspiring journey from humble beginnings to becoming Bangladesh's trusted online marketplace. Discover founder Sulaiman's story of perseverance.">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="Megamallify, Bangladesh online shopping, Sulaiman entrepreneur, ecommerce Bangladesh, trusted marketplace">
+    <meta name="author" content="Megamallify">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="About Megamallify - Bangladesh's Trusted Online Marketplace">
+    <meta property="og:description" content="Discover the inspiring journey of Megamallify and founder Sulaiman from humble beginnings to success">
+    <meta property="og:image" content="https://res.cloudinary.com/di6ucqjjm/image/upload/v1758467825/s3ziivkxwfhhwjlpkcfb.jpg">
+    <meta property="og:url" content="https://megamallify.com/about">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Megamallify - Bangladesh's Trusted Online Marketplace">
+    <meta name="twitter:description" content="Discover the inspiring journey of Megamallify and founder Sulaiman">
+    <meta name="twitter:image" content="https://res.cloudinary.com/di6ucqjjm/image/upload/v1758467825/s3ziivkxwfhhwjlpkcfb.jpg">
+    
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+            --transition-speed: 0.3s;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            transition: all var(--transition-speed);
+        }
+        
+        .btn-primary:hover {
+            background-color: #e0651f;
+            border-color: #e0651f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.05"><polygon points="1000,100 1000,0 0,100"></polygon></svg>');
+            background-size: cover;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #333;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto;
+            border-radius: 2px;
+            transition: width 0.5s;
+        }
+        
+        .section-title:hover:after {
+            width: 120px;
+        }
+        
+        .founder-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .founder-img {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+        
+        .founder-img:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .story-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 40px;
+        }
+        
+        .story-timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover:before {
+            transform: scale(1.2);
+            background: var(--secondary-color);
+            box-shadow: 0 0 0 3px var(--secondary-color);
+        }
+        
+        .timeline-date {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .timeline-content:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .values-section {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .value-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(245, 114, 36, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s;
+        }
+        
+        .value-card:hover .value-icon {
+            background: var(--primary-color);
+            transform: rotateY(180deg);
+        }
+        
+        .value-card:hover .value-icon i {
+            color: white;
+        }
+        
+        .value-icon i {
+            font-size: 30px;
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .support-section {
+            padding: 100px 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .support-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .support-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+        }
+        
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .breadcrumb {
+            background-color: transparent;
+            padding: 10px 0;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item.active {
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .founder-img {
+                margin-bottom: 30px;
+            }
+            
+            .timeline-content:hover {
+                transform: none;
+            }
+        }
+        
+        [data-bs-theme="dark"] {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        
+        [data-bs-theme="dark"] .section-title {
+            color: #f0f0f0;
+        }
+        
+        [data-bs-theme="dark"] .value-card,
+        [data-bs-theme="dark"] .timeline-content {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+        }
+        
+        [data-bs-theme="dark"] .values-section {
+            background-color: #121212;
+        }
+        
+        [data-bs-theme="dark"] .founder-section,
+        [data-bs-theme="dark"] .support-section {
+            background-color: #1a1a1a;
+        }
+        
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            color: var(--primary-color);
+            transform: rotate(15deg);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://megamallify.com/#organization",
+                "name": "Megamallify",
+                "url": "https://megamallify.com/",
+                "logo": "https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png",
+                "description": "Bangladesh's trusted online marketplace for all your shopping needs",
+                "sameAs": [
+                    "https://www.facebook.com/profile.php?id=61578220781244",
+                    "https://www.instagram.com/megamallify/",
+                    "https://x.com/facetubebd",
+                    "https://youtube.com/@megamallify"
+                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+8801735329300",
+                    "contactType": "customer service",
+                    "email": "megamallify@gmail.com"
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Shantiganj",
+                    "addressRegion": "South Sunamganj",
+                    "addressCountry": "Bangladesh"
+                },
+                "founder": {
+                    "@type": "Person",
+                    "name": "Sulaiman"
+                },
+                "foundingDate": "2025-05-01"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://megamallify.com/about/#sulaiman",
+                "name": "Sulaiman",
+                "description": "Founder of Megamallify, a young Bangladeshi entrepreneur who started the company in May 2025",
+                "url": "https://megamallify.com/about",
+                "image": "https://res.cloudinary.com/di6ucqjjm/image/upload/v1758467825/s3ziivkxwfhhwjlpkcfb.jpg",
+                "sameAs": [
+                    "https://www.facebook.com/profile.php?id=61578220781244",
+                    "https://www.instagram.com/megamallify/"
+                ],
+                "jobTitle": "Founder & CEO",
+                "worksFor": {
+                    "@id": "https://megamallify.com/#organization"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://megamallify.com/about/#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://megamallify.com/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "About Us"
+                    }
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Who is the founder of Megamallify?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Megamallify was founded by Sulaiman, a young Bangladeshi entrepreneur who started the company in May 2025."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Where is Megamallify based?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Megamallify is based in Shantiganj, South Sunamganj, Bangladesh."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How can I contact Megamallify?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "You can contact Megamallify via email at megamallify@gmail.com or by phone at +8801735329300."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="/" aria-label="Megamallify Home"><i class="fas fa-store" aria-hidden="true"></i> Megamallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/about" aria-current="page">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/products">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="me-3 theme-toggle" id="themeToggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></div>
+                    <a href="/" class="btn btn-outline-primary"><i class="fas fa-home me-1" aria-hidden="true"></i> Home</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">About Us</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Our Story</h1>
+            <p>From humble beginnings to becoming Bangladesh's trusted online marketplace - the inspiring journey of Megamallify and its founder Sulaiman</p>
+        </div>
+    </section>
+
+    <!-- Founder Story Section -->
+    <section class="founder-section">
+        <div class="container">
+            <h2 class="section-title">Meet Our Founder</h2>
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <img src="https://res.cloudinary.com/di6ucqjjm/image/upload/v1758467825/s3ziivkxwfhhwjlpkcfb.jpg" alt="Sulaiman - Founder of Megamallify" class="img-fluid founder-img">
+                </div>
+                <div class="col-md-7">
+                    <h3>Sulaiman</h3>
+                    <p class="lead">The visionary behind Megamallify</p>
+                    <p>Sulaiman is a young Bangladeshi entrepreneur who started Megamallify in May 2025. Despite facing numerous challenges and discouragement from those around him, his determination and resilience led to the creation of this successful online marketplace.</p>
+                    <p>His journey is a testament to the power of perseverance and faith in the face of adversity.</p>
+                    
+                    <div class="mt-4">
+                        <h5>Connect with Sulaiman:</h5>
+                        <div class="d-flex gap-3 mt-2">
+                            <a href="https://www.facebook.com/profile.php?id=61578220781244" class="btn btn-outline-primary btn-sm" aria-label="Follow Sulaiman on Facebook">
+                                <i class="fab fa-facebook-f me-1" aria-hidden="true"></i> Facebook
+                            </a>
+                            <a href="https://x.com/facetubebd" class="btn btn-outline-info btn-sm" aria-label="Follow Sulaiman on Twitter">
+                                <i class="fab fa-twitter me-1" aria-hidden="true"></i> Twitter
+                            </a>
+                            <a href="https://www.instagram.com/megamallify/" class="btn btn-outline-danger btn-sm" aria-label="Follow Sulaiman on Instagram">
+                                <i class="fab fa-instagram me-1" aria-hidden="true"></i> Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="story-timeline mt-5">
+                <h3 class="mb-4">The Journey</h3>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">May 2025</div>
+                    <div class="timeline-content">
+                        <h5>The Beginning</h5>
+                        <p>Sulaiman started Megamallify with a vision to create a trusted online marketplace for Bangladeshi consumers. He worked tirelessly on his laptop every day, facing numerous challenges and little initial success.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Mid 2025</div>
+                    <div class="timeline-content">
+                        <h5>Family Pressure & Challenges</h5>
+                        <p>Facing constant pressure from his family, especially his brother Naim who was studying for HSC, Sulaiman endured daily criticism and discouragement. Despite the emotional toll, he remained determined to succeed.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Late 2025</div>
+                    <div class="timeline-content">
+                        <h5>Working Multiple Jobs</h5>
+                        <p>To make ends meet, Sulaiman took various jobs - first at a biscuit factory in Sylhet, then at a grocery store in his local market. These experiences taught him valuable lessons about business and customer service.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">Present</div>
+                    <div class="timeline-content">
+                        <h5>Megamallify Today</h5>
+                        <p>Through perseverance and faith, Sulaiman has built Megamallify into a growing online marketplace. His story continues to inspire other young entrepreneurs in Bangladesh to pursue their dreams despite obstacles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Our Values</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake" aria-hidden="true"></i>
+                        </div>
+                        <h4>Trust</h4>
+                        <p>We believe in building lasting relationships with our customers through transparency and reliability.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users" aria-hidden="true"></i>
+                        </div>
+                        <h4>Community</h4>
+                        <p>We're committed to supporting local sellers and creating opportunities for Bangladeshi entrepreneurs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-rocket" aria-hidden="true"></i>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>We continuously improve our platform to provide the best shopping experience for our customers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support-section">
+        <div class="container">
+            <h2 class="section-title">Support Our Journey</h2>
+            <div class="support-card">
+                <div class="support-icon">
+                    <i class="fas fa-hands-helping" aria-hidden="true"></i>
+                </div>
+                <h3>Your Support Matters</h3>
+                <p class="mb-4">Sulaiman's journey continues with your prayers and support. Every purchase helps us grow and create more opportunities.</p>
+                
+                <div class="mb-4">
+                    <h5>Contact & Support:</h5>
+                    <p><i class="fas fa-phone me-2" aria-hidden="true"></i> +8801735329300 (Bkash)</p>
+                    <p><i class="fas fa-envelope me-2" aria-hidden="true"></i> megamallify@gmail.com</p>
+                </div>
+                
+                <a href="/products" class="btn btn-light btn-lg">
+                    <i class="fas fa-shopping-cart me-2" aria-hidden="true"></i> Shop Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Megamallify</h5>
+                    <p>Your trusted online marketplace for all your shopping needs in Bangladesh.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61578220781244" target="_blank" aria-label="Visit our Facebook page"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/megamallify/" target="_blank" aria-label="Visit our Instagram page"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/facetubebd" target="_blank" aria-label="Visit our Twitter page"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com/@megamallify?si=Iz9ZVNmYMuixRQ8s" target="_blank" aria-label="Visit our YouTube channel"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white-50">Home</a></li>
+                        <li><a href="/about" class="text-white-50">About Us</a></li>
+                        <li><a href="/products" class="text-white-50">Products</a></li>
+                        <li><a href="/contact" class="text-white-50">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2" aria-hidden="true"></i> megamallify@gmail.com</li>
+                        <li><i class="fas fa-phone me-2" aria-hidden="true"></i> +8801735329300</li>
+                        <li><i class="fas fa-map-marker-alt me-2" aria-hidden="true"></i> Bangladesh, Sunamganj, South Sunamganj, Shantiganj</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 Megamallify. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Theme Management
+        const initTheme = () => {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.getElementById('themeToggle').innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+        
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            initTheme();
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Timeline Animation
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            
+            // Add visible class to first timeline items for immediate display
+            if (timelineItems.length > 0) {
+                timelineItems[0].classList.add('visible');
+            }
+        });
+    </script>
+</body>
+</html>

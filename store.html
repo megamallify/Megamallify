@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Store - MegaMallify | Quality Products at Affordable Prices</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Browse seller store on MegaMallify - Your trusted online marketplace in Bangladesh. Quality products, competitive prices, and excellent customer service.">
+    <meta name="keywords" content="MegaMallify, online shopping, Bangladesh, seller store, quality products, affordable prices">
+    <meta name="author" content="MegaMallify">
+    
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Seller Store - MegaMallify">
+    <meta property="og:description" content="Browse seller store on MegaMallify - Your trusted online marketplace in Bangladesh">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://megamallify.com/store.html">
+    <meta property="og:image" content="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Seller Store - MegaMallify">
+    <meta name="twitter:description" content="Browse seller store on MegaMallify - Your trusted online marketplace in Bangladesh">
+    <meta name="twitter:image" content="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Seller Store - MegaMallify",
+        "description": "Browse seller store on MegaMallify - Your trusted online marketplace in Bangladesh",
+        "url": "https://megamallify.com/store.html",
+        "image": "https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png",
+        "telephone": "+8801735329300",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Bangladesh",
+            "addressRegion": "Sunamganj",
+            "addressLocality": "South Sunamganj, Shantiganj"
+        },
+        "openingHours": "Mo-Su 00:00-23:59"
+    }
+    </script>
+    
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lazy Loading Library -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.8.3/dist/lazyload.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .store-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        .store-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            background-color: #f8f9fa;
+        }
+        .store-avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 2.5rem;
+        }
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .rating-stars {
+            color: #ffa500;
+        }
+        .discount-badge {
+            background: #dc3545;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .filter-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+        .loading-skeleton {
+            animation: skeleton-loading 1s linear infinite alternate;
+        }
+        @keyframes skeleton-loading {
+            0% { background-color: hsl(200, 20%, 80%); }
+            100% { background-color: hsl(200, 20%, 95%); }
+        }
+        .skeleton-text {
+            width: 100%;
+            height: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .skeleton-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 0.5rem;
+        }
+        .breadcrumb {
+            background-color: transparent;
+            padding: 0.75rem 0;
+        }
+        .breadcrumb-item a {
+            text-decoration: none;
+        }
+        .product-image {
+            height: 200px;
+            object-fit: contain;
+            background-color: #f8f9fa;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 10px;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        .footer h5 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .footer ul li {
+            margin-bottom: 0.5rem;
+        }
+        .footer a {
+            color: #6c757d;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer a:hover {
+            color: var(--primary-color);
+        }
+        .view-toggle .btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        .product-list-view .card {
+            flex-direction: row;
+            height: auto;
+        }
+        .product-list-view .card-img-top {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+        .product-list-view .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (max-width: 768px) {
+            .store-header {
+                padding: 2rem 0;
+            }
+            .store-avatar, .store-avatar-placeholder {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 1rem;
+            }
+            .product-list-view .card {
+                flex-direction: column;
+            }
+            .product-list-view .card-img-top {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="auth.html"><i class="fas fa-user"></i> Login</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="me-3 theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+                    <a href="auth.html" class="btn btn-outline-primary me-3"><i class="fas fa-user"></i> Login</a>
+                    <div class="position-relative me-3">
+                        <button class="btn btn-outline-secondary" id="wishlistBtn"><i class="fas fa-heart"></i><span id="wishlistCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span></button>
+                    </div>
+                    <div class="position-relative">
+                        <button class="btn btn-outline-secondary" id="cartBtn"><i class="fas fa-shopping-cart"></i><span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Store Header -->
+    <div class="store-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div id="storeLogoContainer">
+                        <!-- Store logo will be dynamically inserted here -->
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h1 id="storeName">Seller Store</h1>
+                    <div class="rating-stars mb-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="ms-2">4.5 (128 reviews)</span>
+                    </div>
+                    <p class="mb-1" id="storeDescription">Quality products at affordable prices</p>
+                    <small><i class="fas fa-map-marker-alt me-1"></i> <span id="storeLocation">Bangladesh</span></small>
+                </div>
+                <div class="col-md-4">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="stats-card">
+                                <div class="stats-number" id="productsCount">0</div>
+                                <small>Products</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stats-card">
+                                <div class="stats-number" id="ratingValue">4.5</div>
+                                <small>Rating</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stats-card">
+                                <div class="stats-number" id="joinedYear">2024</div>
+                                <small>Joined</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="index.html">Sellers</a></li>
+                <li class="breadcrumb-item active" id="breadcrumbStoreName">Store</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-md-3">
+                <div class="filter-section mb-4">
+                    <h5>Filters</h5>
+                    
+                    <!-- Category Filter -->
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Home & Garden">Home & Garden</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Books">Books</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Price Range -->
+                    <div class="mb-3">
+                        <label class="form-label">Price Range</label>
+                        <div class="row">
+                            <div class="col-6">
+                                <input type="number" class="form-control" placeholder="Min" id="minPrice">
+                            </div>
+                            <div class="col-6">
+                                <input type="number" class="form-control" placeholder="Max" id="maxPrice">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sort By -->
+                    <div class="mb-3">
+                        <label class="form-label">Sort By</label>
+                        <select class="form-select" id="sortBy">
+                            <option value="newest">Newest First</option>
+                            <option value="priceLow">Price: Low to High</option>
+                            <option value="priceHigh">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+                    
+                    <!-- In Stock Only -->
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="inStockOnly">
+                        <label class="form-check-label" for="inStockOnly">
+                            In Stock Only
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100" id="applyFilters">Apply Filters</button>
+                    <button class="btn btn-outline-secondary w-100 mt-2" id="resetFilters">Reset</button>
+                </div>
+                
+                <!-- Store Info -->
+                <div class="filter-section">
+                    <h5>Store Information</h5>
+                    <div class="mb-3">
+                        <strong>Response Time:</strong>
+                        <span class="text-success">Within 1 hour</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Shipping:</strong>
+                        <span>Free shipping over ৳500</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Return Policy:</strong>
+                        <span>7 days return</span>
+                    </div>
+                    <button class="btn btn-outline-primary w-100" id="contactSellerBtn">
+                        <i class="fas fa-envelope me-2"></i>Contact Seller
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="col-md-9">
+                <!-- Store Description -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5>About This Store</h5>
+                        <p id="storeAbout" class="mb-0">Loading store information...</p>
+                    </div>
+                </div>
+
+                <!-- Products Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>Store Products</h4>
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">View:</span>
+                        <div class="btn-group view-toggle" role="group">
+                            <button type="button" class="btn btn-outline-secondary active" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="row" id="productsGrid">
+                    <!-- Loading Skeleton -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card product-card">
+                            <div class="skeleton-image loading-skeleton"></div>
+                            <div class="card-body">
+                                <div class="skeleton-text loading-skeleton mb-2"></div>
+                                <div class="skeleton-text loading-skeleton mb-2" style="width: 70%;"></div>
+                                <div class="skeleton-text loading-skeleton" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card product-card">
+                            <div class="skeleton-image loading-skeleton"></div>
+                            <div class="card-body">
+                                <div class="skeleton-text loading-skeleton mb-2"></div>
+                                <div class="skeleton-text loading-skeleton mb-2" style="width: 70%;"></div>
+                                <div class="skeleton-text loading-skeleton" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card product-card">
+                            <div class="skeleton-image loading-skeleton"></div>
+                            <div class="card-body">
+                                <div class="skeleton-text loading-skeleton mb-2"></div>
+                                <div class="skeleton-text loading-skeleton mb-2" style="width: 70%;"></div>
+                                <div class="skeleton-text loading-skeleton" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No Products Message -->
+                <div class="text-center py-5 d-none" id="noProductsMessage">
+                    <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                    <h5>No Products Found</h5>
+                    <p class="text-muted">This store doesn't have any products matching your criteria.</p>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="text-center mt-4 d-none" id="loadMoreContainer">
+                    <button class="btn btn-outline-primary" id="loadMoreBtn">
+                        <i class="fas fa-redo me-2"></i>Load More Products
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>MegaMallify</h5>
+                    <p>Your trusted online marketplace for all your shopping needs.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61578220781244" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/megamallify/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/facetubebd" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com/@megamallify?si=Iz9ZVNmYMuixRQ8s" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="about.html">FAQ</a></li>
+                        <li><a href="policies.html">Policies</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Policies</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="policies.html">Terms of Service</a></li>
+                        <li><a href="policies.html">Return Policy</a></li>
+                        <li><a href="privecy.html">Shipping Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> megamallify@gmail.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +8801735329300</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Bangladesh, Sunamganj, South Sunamganj, Shantiganj</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 MegaMallify. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // Initialize LazyLoad
+        const lazyLoadInstance = new LazyLoad({
+            elements_selector: ".lazy",
+            threshold: 100
+        });
+
+        // DOM Elements & State
+        let currentUser = null;
+        let currentSeller = null;
+        let sellerProducts = [];
+        let filteredProducts = [];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        let currentPage = 1;
+        const productsPerPage = 9;
+        let currentView = 'grid'; // 'grid' or 'list'
+
+        // --- Helper: Toast Notification ---
+        const showToast = (message, type = 'success') => {
+            const container = document.querySelector('.toast-container');
+            const icon = type === 'success' ? 'check-circle text-success' : 'exclamation-triangle text-danger';
+            const toastHTML = `<div class="toast" role="alert"><div class="toast-header"><strong class="me-auto">MegaMallify</strong><button type="button" class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body d-flex align-items-center"><i class="fas fa-${icon} me-2"></i><span>${message}</span></div></div>`;
+            container.insertAdjacentHTML('beforeend', toastHTML);
+            const toast = new bootstrap.Toast(container.lastElementChild, { delay: 3000 });
+            toast.show();
+            toast._element.addEventListener('hidden.bs.toast', () => toast._element.remove());
+        };
+
+        // --- Theme Management ---
+        const initTheme = () => {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.getElementById('themeToggle').innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            initTheme();
+        });
+
+        // --- Get Seller ID from URL ---
+        const getSellerIdFromURL = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('seller');
+        };
+
+        // --- Load Seller Info ---
+        const loadSellerInfo = (sellerId) => {
+            if (!sellerId) {
+                showToast("Seller not found", "danger");
+                return;
+            }
+
+            db.collection('users').doc(sellerId).get().then(doc => {
+                if (!doc.exists) {
+                    showToast("Seller not found", "danger");
+                    return;
+                }
+
+                currentSeller = { id: doc.id, ...doc.data() };
+                displaySellerInfo(currentSeller);
+                loadSellerProducts(sellerId);
+            }).catch(error => {
+                console.error("Error loading seller:", error);
+                showToast("Error loading seller information", "danger");
+            });
+        };
+
+        // --- Display Seller Info ---
+        const displaySellerInfo = (seller) => {
+            document.getElementById('storeName').textContent = seller.name || 'Seller Store';
+            document.getElementById('breadcrumbStoreName').textContent = seller.name || 'Store';
+            document.title = `${seller.name || 'Seller'} Store - MegaMallify | Quality Products at Affordable Prices`;
+            
+            // Update store description
+            document.getElementById('storeDescription').textContent = seller.storeDescription || 'Quality products at affordable prices';
+            document.getElementById('storeAbout').textContent = seller.storeAbout || 'This seller offers a variety of quality products with excellent customer service.';
+            
+            // Update location if available
+            if (seller.location) {
+                document.getElementById('storeLocation').textContent = seller.location;
+            }
+            
+            // Update joined year
+            if (seller.createdAt) {
+                const joinedYear = seller.createdAt.toDate().getFullYear();
+                document.getElementById('joinedYear').textContent = joinedYear;
+            }
+            
+            // Update store logo
+            const storeLogoContainer = document.getElementById('storeLogoContainer');
+            if (seller.photoURL) {
+                storeLogoContainer.innerHTML = `<img src="${seller.photoURL}" alt="${seller.name || 'Seller'} Logo" class="store-avatar lazy" data-src="${seller.photoURL}">`;
+            } else {
+                storeLogoContainer.innerHTML = `<div class="store-avatar-placeholder"><i class="fas fa-store"></i></div>`;
+            }
+            
+            // Update structured data for SEO
+            updateStructuredData(seller);
+        };
+
+        // --- Update Structured Data for SEO ---
+        const updateStructuredData = (seller) => {
+            const structuredData = {
+                "@context": "https://schema.org",
+                "@type": "Store",
+                "name": seller.name || "Seller Store",
+                "description": seller.storeDescription || "Quality products at affordable prices",
+                "url": window.location.href,
+                "image": seller.photoURL || "https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png",
+                "telephone": "+8801735329300",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "Bangladesh",
+                    "addressRegion": "Sunamganj",
+                    "addressLocality": "South Sunamganj, Shantiganj"
+                },
+                "openingHours": "Mo-Su 00:00-23:59"
+            };
+            
+            // Remove existing structured data
+            const existingScript = document.querySelector('script[type="application/ld+json"]');
+            if (existingScript) {
+                existingScript.remove();
+            }
+            
+            // Add updated structured data
+            const script = document.createElement('script');
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify(structuredData);
+            document.head.appendChild(script);
+        };
+
+        // --- Load Seller Products ---
+        const loadSellerProducts = (sellerId) => {
+            db.collection('products')
+                .where('sellerId', '==', sellerId)
+                .get()
+                .then(snapshot => {
+                    sellerProducts = [];
+                    snapshot.forEach(doc => {
+                        sellerProducts.push({ id: doc.id, ...doc.data() });
+                    });
+                    
+                    // Update products count
+                    document.getElementById('productsCount').textContent = sellerProducts.length;
+                    
+                    // Apply initial filters and display
+                    applyFilters();
+                })
+                .catch(error => {
+                    console.error("Error loading products:", error);
+                    showToast("Error loading products", "danger");
+                });
+        };
+
+        // --- Apply Filters ---
+        const applyFilters = () => {
+            let filtered = [...sellerProducts];
+            
+            // Category filter
+            const category = document.getElementById('categoryFilter').value;
+            if (category) {
+                filtered = filtered.filter(product => product.category === category);
+            }
+            
+            // Price range filter
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            filtered = filtered.filter(product => {
+                const price = product.discount > 0 
+                    ? (product.price - (product.price * product.discount / 100))
+                    : product.price;
+                return price >= minPrice && price <= maxPrice;
+            });
+            
+            // In stock filter
+            if (document.getElementById('inStockOnly').checked) {
+                filtered = filtered.filter(product => product.stock > 0);
+            }
+            
+            // Sort products
+            const sortBy = document.getElementById('sortBy').value;
+            switch (sortBy) {
+                case 'priceLow':
+                    filtered.sort((a, b) => {
+                        const priceA = a.discount > 0 ? (a.price - (a.price * a.discount / 100)) : a.price;
+                        const priceB = b.discount > 0 ? (b.price - (b.price * b.discount / 100)) : b.price;
+                        return priceA - priceB;
+                    });
+                    break;
+                case 'priceHigh':
+                    filtered.sort((a, b) => {
+                        const priceA = a.discount > 0 ? (a.price - (a.price * a.discount / 100)) : a.price;
+                        const priceB = b.discount > 0 ? (b.price - (b.price * b.discount / 100)) : b.price;
+                        return priceB - priceA;
+                    });
+                    break;
+                case 'rating':
+                    filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                    break;
+                case 'popular':
+                    filtered.sort((a, b) => (b.views || 0) - (a.views || 0));
+                    break;
+                case 'newest':
+                default:
+                    // Keep original order (newest first based on Firestore order)
+                    break;
+            }
+            
+            filteredProducts = filtered;
+            currentPage = 1;
+            displayProducts();
+        };
+
+        // --- Display Products ---
+        const displayProducts = () => {
+            const productsGrid = document.getElementById('productsGrid');
+            const noProductsMessage = document.getElementById('noProductsMessage');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            
+            // Clear loading skeleton
+            productsGrid.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                productsGrid.classList.add('d-none');
+                noProductsMessage.classList.remove('d-none');
+                loadMoreContainer.classList.add('d-none');
+                return;
+            }
+            
+            productsGrid.classList.remove('d-none');
+            noProductsMessage.classList.add('d-none');
+            
+            // Calculate products to show
+            const startIndex = (currentPage - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const productsToShow = filteredProducts.slice(startIndex, endIndex);
+            
+            // Display products
+            productsToShow.forEach(product => {
+                const discountedPrice = product.discount > 0 
+                    ? (product.price - (product.price * product.discount / 100)).toFixed(2)
+                    : product.price;
+                
+                const productCard = `
+                    <div class="col-md-${currentView === 'grid' ? '4' : '12'} mb-4">
+                        <div class="card product-card h-100 ${currentView === 'list' ? 'product-list-view' : ''}">
+                            <img src="${product.imageUrl || 'https://via.placeholder.com/300'}" 
+                                 class="card-img-top ${currentView === 'grid' ? 'product-image' : ''} lazy" 
+                                 alt="${product.name}"
+                                 data-src="${product.imageUrl || 'https://via.placeholder.com/300'}"
+                                 style="${currentView === 'grid' ? 'height: 200px; object-fit: contain;' : ''}">
+                            <div class="card-body d-flex flex-column">
+                                <h6 class="card-title">${product.name}</h6>
+                                <div class="rating-stars mb-2">
+                                    ${getRatingStars(product.rating)}
+                                    <small class="text-muted">(${product.reviewCount || 0})</small>
+                                </div>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        ${product.discount > 0 
+                                            ? `<div>
+                                                <span class="text-danger"><small><del>৳${product.price}</del></small></span>
+                                                <span class="fw-bold ms-2">৳${discountedPrice}</span>
+                                            </div>`
+                                            : `<span class="fw-bold">৳${product.price}</span>`
+                                        }
+                                        ${product.discount > 0 
+                                            ? `<span class="discount-badge">${product.discount}% OFF</span>`
+                                            : ''
+                                        }
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-sm btn-outline-primary add-to-cart" data-product-id="${product.id}">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger add-to-wishlist" data-product-id="${product.id}">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                        <a href="product.html?id=${product.id}" class="btn btn-sm btn-primary">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.insertAdjacentHTML('beforeend', productCard);
+            });
+            
+            // Show/hide load more button
+            if (endIndex < filteredProducts.length) {
+                loadMoreContainer.classList.remove('d-none');
+            } else {
+                loadMoreContainer.classList.add('d-none');
+            }
+            
+            // Reinitialize lazy loading for new images
+            lazyLoadInstance.update();
+        };
+
+        // --- Helper: Get Rating Stars ---
+        const getRatingStars = (rating) => {
+            if (!rating) return '<small class="text-muted">No ratings</small>';
+            
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (halfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        };
+
+        // --- Add to Cart ---
+        const addToCart = (productId) => {
+            const product = sellerProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                if (existingItem.quantity < product.stock) {
+                    existingItem.quantity++;
+                } else {
+                    showToast("Maximum stock reached for this product", "danger");
+                    return;
+                }
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.discount > 0 
+                        ? (product.price - (product.price * product.discount / 100))
+                        : product.price,
+                    imageUrl: product.imageUrl,
+                    quantity: 1,
+                    stock: product.stock
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast("Product added to cart");
+        };
+
+        // --- Add to Wishlist ---
+        const addToWishlist = (productId) => {
+            const product = sellerProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = wishlist.find(item => item.id === productId);
+            
+            if (existingItem) {
+                showToast("Product already in wishlist");
+                return;
+            }
+            
+            wishlist.push({
+                id: product.id,
+                name: product.name,
+                price: product.discount > 0 
+                    ? (product.price - (product.price * product.discount / 100))
+                    : product.price,
+                imageUrl: product.imageUrl
+            });
+            
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            updateWishlistCount();
+            showToast("Product added to wishlist");
+        };
+
+        // --- Update Cart Count ---
+        const updateCartCount = () => {
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = cartCount;
+        };
+
+        // --- Update Wishlist Count ---
+        const updateWishlistCount = () => {
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+        };
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize theme
+            initTheme();
+            
+            // Update cart and wishlist counts
+            updateCartCount();
+            updateWishlistCount();
+            
+            // Load seller info
+            const sellerId = getSellerIdFromURL();
+            loadSellerInfo(sellerId);
+            
+            // Filter event listeners
+            document.getElementById('applyFilters').addEventListener('click', applyFilters);
+            document.getElementById('resetFilters').addEventListener('click', () => {
+                document.getElementById('categoryFilter').value = '';
+                document.getElementById('minPrice').value = '';
+                document.getElementById('maxPrice').value = '';
+                document.getElementById('sortBy').value = 'newest';
+                document.getElementById('inStockOnly').checked = false;
+                applyFilters();
+            });
+            
+            // Load more products
+            document.getElementById('loadMoreBtn').addEventListener('click', () => {
+                currentPage++;
+                displayProducts();
+            });
+            
+            // View toggle
+            document.querySelectorAll('.view-toggle button').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.view-toggle button').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentView = this.getAttribute('data-view');
+                    displayProducts();
+                });
+            });
+            
+            // Contact seller button
+            document.getElementById('contactSellerBtn').addEventListener('click', () => {
+                if (currentSeller) {
+                    window.location.href = `contact.html?seller=${currentSeller.id}`;
+                } else {
+                    showToast("Seller information not available", "danger");
+                }
+            });
+            
+            // Event delegation for add to cart and wishlist
+            document.getElementById('productsGrid').addEventListener('click', (e) => {
+                if (e.target.closest('.add-to-cart')) {
+                    const productId = e.target.closest('.add-to-cart').getAttribute('data-product-id');
+                    addToCart(productId);
+                }
+                
+                if (e.target.closest('.add-to-wishlist')) {
+                    const productId = e.target.closest('.add-to-wishlist').getAttribute('data-product-id');
+                    addToWishlist(productId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsored Ads - MegaMallify</title>
+    <meta name="description" content="Promote your products with sponsored ads - MegaMallify">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/drypr8qgc/image/upload/v1757870289/file_00000000500061fa87416ca6289b70ff_sbq2vk_ifw9qq.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #f57224;
+            --secondary-color: #2874f0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .ad-package {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ad-package:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .ad-package.popular {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, #fff9f6 0%, #fff0eb 100%);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .package-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .package-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .package-features li i {
+            color: #28a745;
+            margin-right: 10px;
+        }
+        
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .mobile-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 5px;
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            display: block;
+            margin: 0 auto 5px;
+        }
+        
+        .payment-steps {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .bkash-number {
+            background: #e2127d;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .ad-preview {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .ad-badge {
+            background: #ffd700;
+            color: #000;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-bottom-nav {
+                display: flex;
+            }
+            .desktop-nav {
+                display: none !important;
+            }
+            .container.my-4 {
+                margin-bottom: 70px !important;
+            }
+            
+            .package-price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top border-bottom desktop-nav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-store"></i> MegaMallify</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="ad.html"><i class="fas fa-ad"></i> Sponsored Ads</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="me-3 theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+                    <div class="me-3" id="authBtnContainer">
+                        <a href="auth.html" class="btn btn-outline-primary"><i class="fas fa-user"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+        <a href="order.html" class="mobile-nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Orders</span>
+        </a>
+        <a href="ad.html" class="mobile-nav-item active">
+            <i class="fas fa-ad"></i>
+            <span>Ads</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold text-primary">Sponsored Ads</h1>
+                    <p class="lead">Promote your products to thousands of potential customers</p>
+                </div>
+
+                <!-- Ad Packages -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="ad-package text-center">
+                            <h4>Basic Package</h4>
+                            <div class="package-price">৳99</div>
+                            <p class="text-muted">Reach up to 1,000 customers</p>
+                            <ul class="package-features text-start">
+                                <li><i class="fas fa-check"></i> 1,000 Customer Reach</li>
+                                <li><i class="fas fa-check"></i> 7 Days Visibility</li>
+                                <li><i class="fas fa-check"></i> Homepage Featured</li>
+                                <li><i class="fas fa-check"></i> Basic Analytics</li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100" onclick="selectPackage('basic', 99, 1000)">
+                                Select Package
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="ad-package popular text-center">
+                            <div class="popular-badge">MOST POPULAR</div>
+                            <h4>Standard Package</h4>
+                            <div class="package-price">৳299</div>
+                            <p class="text-muted">Reach up to 5,000 customers</p>
+                            <ul class="package-features text-start">
+                                <li><i class="fas fa-check"></i> 5,000 Customer Reach</li>
+                                <li><i class="fas fa-check"></i> 14 Days Visibility</li>
+                                <li><i class="fas fa-check"></i> Homepage Top Position</li>
+                                <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                                <li><i class="fas fa-check"></i> Priority Support</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" onclick="selectPackage('standard', 299, 5000)">
+                                Select Package
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="ad-package text-center">
+                            <h4>Premium Package</h4>
+                            <div class="package-price">৳599</div>
+                            <p class="text-muted">Reach up to 15,000 customers</p>
+                            <ul class="package-features text-start">
+                                <li><i class="fas fa-check"></i> 15,000 Customer Reach</li>
+                                <li><i class="fas fa-check"></i> 30 Days Visibility</li>
+                                <li><i class="fas fa-check"></i> Homepage Banner</li>
+                                <li><i class="fas fa-check"></i> Full Analytics</li>
+                                <li><i class="fas fa-check"></i> 24/7 Priority Support</li>
+                                <li><i class="fas fa-check"></i> Social Media Promotion</li>
+                            </ul>
+                            <button class="btn btn-outline-primary w-100" onclick="selectPackage('premium', 599, 15000)">
+                                Select Package
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Steps -->
+                <div class="payment-steps" id="paymentSection" style="display: none;">
+                    <h3 class="text-center mb-4">Complete Your Ad Purchase</h3>
+                    
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h5>Select Your Product</h5>
+                            <p>Choose which product you want to promote with sponsored ads</p>
+                            <select class="form-select" id="productSelect">
+                                <option value="">Select a product...</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h5>Make Payment via bKash</h5>
+                            <p>Send <strong id="paymentAmount">৳0</strong> to the following bKash number:</p>
+                            <div class="bkash-number">
+                                <i class="fas fa-mobile-alt"></i> 01735329300
+                            </div>
+                            <p class="text-muted">Please use the reference: <strong>MEGAADS</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-start mb-4">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h5>Submit Transaction ID</h5>
+                            <p>Enter your bKash transaction ID below:</p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" id="transactionId" placeholder="Enter Transaction ID">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" id="senderNumber" placeholder="Your bKash Number">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button class="btn btn-success btn-lg" onclick="submitAdPayment()">
+                            <i class="fas fa-check-circle me-2"></i>Submit & Activate Ad
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ad Preview -->
+                <div class="ad-preview" id="adPreview" style="display: none;">
+                    <h4 class="text-center mb-4">Your Ad Preview</h4>
+                    <div class="row">
+                        <div class="col-md-8 mx-auto">
+                            <div class="card">
+                                <div class="card-body">
+                                    <span class="ad-badge">Sponsored</span>
+                                    <div class="d-flex align-items-center">
+                                        <img src="" id="previewImage" class="rounded me-3" style="width: 80px; height: 80px; object-fit: cover;" alt="Product">
+                                        <div class="flex-grow-1">
+                                            <h5 id="previewTitle">Product Title</h5>
+                                            <p class="text-muted mb-1" id="previewDescription">Product description will appear here</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <strong class="text-primary" id="previewPrice">৳0.00</strong>
+                                                <small class="text-muted" id="previewReach">Reach: 0 customers</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="alert alert-success text-center" id="successMessage" style="display: none;">
+                    <h4><i class="fas fa-check-circle me-2"></i>Ad Successfully Activated!</h4>
+                    <p>Your sponsored ad is now live and will be shown to <strong id="successReach">0</strong> customers.</p>
+                    <p>Transaction ID: <strong id="successTransaction">N/A</strong></p>
+                    <a href="index.html" class="btn btn-primary">View on Homepage</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2025 MegaMallify. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA4o_hLDaWwFnCO6AnoBKuh7WKZwpRvNTM",
+            authDomain: "megamallify.firebaseapp.com",
+            projectId: "megamallify",
+            storageBucket: "megamallify.appspot.com",
+            messagingSenderId: "352669337900",
+            appId: "1:352669337900:web:79ed6f17a1efef95a90489",
+            measurementId: "G-0C9HY72FF4"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        let currentUser = null;
+        let selectedPackage = null;
+        let userProducts = [];
+
+        // Theme Management
+        const initTheme = () => {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.getElementById('themeToggle').innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        };
+        
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            initTheme();
+        });
+
+        // Load user products
+        function loadUserProducts() {
+            if (!currentUser) return;
+
+            db.collection('products')
+                .where('sellerId', '==', currentUser.uid)
+                .get()
+                .then(snapshot => {
+                    userProducts = [];
+                    const productSelect = document.getElementById('productSelect');
+                    productSelect.innerHTML = '<option value="">Select a product...</option>';
+                    
+                    snapshot.forEach(doc => {
+                        const product = { id: doc.id, ...doc.data() };
+                        userProducts.push(product);
+                        
+                        const option = document.createElement('option');
+                        option.value = doc.id;
+                        option.textContent = product.name;
+                        productSelect.appendChild(option);
+                    });
+
+                    if (userProducts.length === 0) {
+                        productSelect.innerHTML = '<option value="">No products found. Please add products first.</option>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading products:', error);
+                });
+        }
+
+        // Select package
+        function selectPackage(packageType, price, reach) {
+            if (!currentUser) {
+                alert('Please login to create sponsored ads');
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            selectedPackage = {
+                type: packageType,
+                price: price,
+                reach: reach
+            };
+
+            document.getElementById('paymentAmount').textContent = `৳${price}`;
+            document.getElementById('paymentSection').style.display = 'block';
+            
+            // Scroll to payment section
+            document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth' });
+            
+            // Load user products
+            loadUserProducts();
+        }
+
+        // Update ad preview
+        document.getElementById('productSelect').addEventListener('change', function() {
+            const productId = this.value;
+            const product = userProducts.find(p => p.id === productId);
+            
+            if (product) {
+                document.getElementById('previewImage').src = product.image || 'https://via.placeholder.com/80';
+                document.getElementById('previewTitle').textContent = product.name;
+                document.getElementById('previewDescription').textContent = product.description || 'No description available';
+                document.getElementById('previewPrice').textContent = `৳${product.price?.toFixed(2) || '0.00'}`;
+                document.getElementById('previewReach').textContent = `Reach: ${selectedPackage?.reach || 0} customers`;
+                
+                document.getElementById('adPreview').style.display = 'block';
+            } else {
+                document.getElementById('adPreview').style.display = 'none';
+            }
+        });
+
+        // Submit ad payment
+        function submitAdPayment() {
+            const productSelect = document.getElementById('productSelect');
+            const transactionId = document.getElementById('transactionId').value;
+            const senderNumber = document.getElementById('senderNumber').value;
+            
+            if (!selectedPackage) {
+                alert('Please select an ad package first');
+                return;
+            }
+            
+            if (!productSelect.value) {
+                alert('Please select a product to promote');
+                return;
+            }
+            
+            if (!transactionId.trim()) {
+                alert('Please enter your bKash transaction ID');
+                return;
+            }
+            
+            if (!senderNumber.trim()) {
+                alert('Please enter your bKash number');
+                return;
+            }
+
+            const selectedProduct = userProducts.find(p => p.id === productSelect.value);
+            
+            if (!selectedProduct) {
+                alert('Selected product not found');
+                return;
+            }
+
+            // Create ad record in Firebase
+            const adData = {
+                productId: selectedProduct.id,
+                productName: selectedProduct.name,
+                productImage: selectedProduct.image,
+                productPrice: selectedProduct.price,
+                sellerId: currentUser.uid,
+                sellerEmail: currentUser.email,
+                packageType: selectedPackage.type,
+                price: selectedPackage.price,
+                reach: selectedPackage.reach,
+                transactionId: transactionId,
+                senderNumber: senderNumber,
+                status: 'active',
+                createdAt: new Date(),
+                expiresAt: new Date(Date.now() + (selectedPackage.type === 'basic' ? 7 : selectedPackage.type === 'standard' ? 14 : 30) * 24 * 60 * 60 * 1000)
+            };
+
+            // Save to Firebase
+            db.collection('sponsoredAds').add(adData)
+                .then(() => {
+                    // Show success message
+                    document.getElementById('successReach').textContent = selectedPackage.reach.toLocaleString();
+                    document.getElementById('successTransaction').textContent = transactionId;
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Hide other sections
+                    document.getElementById('paymentSection').style.display = 'none';
+                    document.getElementById('adPreview').style.display = 'none';
+                    
+                    // Scroll to success message
+                    document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Reset form
+                    document.getElementById('transactionId').value = '';
+                    document.getElementById('senderNumber').value = '';
+                    selectedPackage = null;
+                })
+                .catch(error => {
+                    console.error('Error saving ad:', error);
+                    alert('Error activating ad: ' + error.message);
+                });
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            
+            // Check authentication status
+            auth.onAuthStateChanged((user) => {
+                currentUser = user;
+                if (user) {
+                    document.getElementById('authBtnContainer').innerHTML = 
+                        `<span class="me-3">Hello, ${user.email}</span>
+                         <button class="btn btn-outline-danger" onclick="firebase.auth().signOut()">Logout</button>`;
+                } else {
+                    document.getElementById('authBtnContainer').innerHTML = 
+                        `<a href="auth.html" class="btn btn-outline-primary"><i class="fas fa-user"></i> Login</a>`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
